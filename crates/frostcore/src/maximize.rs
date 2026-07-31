@@ -44,7 +44,7 @@ use crate::style::{
 /// The egui data key that [`maximizable`] uses to store the
 /// maximise-flag for a given `id_salt`. Exposed so callers can do
 /// context-sensitive routing without poking inside the widget.
-pub fn maximize_state_key(id_salt: impl std::hash::Hash) -> egui::Id {
+pub fn maximize_state_key(id_salt: impl std::hash::Hash + std::fmt::Debug) -> egui::Id {
     egui::Id::new(("frost_maximize", id_salt))
 }
 
@@ -53,7 +53,10 @@ pub fn maximize_state_key(id_salt: impl std::hash::Hash) -> egui::Id {
 /// host's key handler to route Ctrl+K to a widget-specific
 /// command palette when the widget is maximised, or to the
 /// general palette otherwise.
-pub fn is_maximized(ctx: &egui::Context, id_salt: impl std::hash::Hash) -> bool {
+pub fn is_maximized(
+    ctx: &egui::Context,
+    id_salt: impl std::hash::Hash + std::fmt::Debug,
+) -> bool {
     ctx.data(|d| d.get_temp::<bool>(maximize_state_key(id_salt)))
         .unwrap_or(false)
 }
@@ -78,7 +81,7 @@ pub fn is_any_maximized(ctx: &egui::Context) -> bool {
 /// body fills `ctx.content_rect()` instead.
 pub fn maximizable(
     ui: &mut egui::Ui,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
     accent: egui::Color32,
     min_size: egui::Vec2,
     body: impl FnOnce(&mut egui::Ui),
@@ -209,7 +212,7 @@ pub fn maximizable(
 /// lines up with the reserved cell.
 pub fn header_action_maximize(
     ui: &mut egui::Ui,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
     accent: egui::Color32,
 ) {
     let max_id = maximize_state_key(id_salt);
@@ -258,7 +261,7 @@ fn max_button_overlay(
     pos: egui::Pos2,
     maximized: bool,
     accent: egui::Color32,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
 ) -> egui::Response {
     const BTN: f32 = 24.0;
     let area_id = egui::Id::new("frost_maximize_btn").with(id_salt);

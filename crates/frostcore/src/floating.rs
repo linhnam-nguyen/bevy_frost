@@ -993,7 +993,9 @@ pub fn floating_window_scoped(
                 .data_mut(|d| d.insert_temp::<bool>(side_key, on_right_side));
             add_contents(&mut pane);
             pane.ui.ctx().data_mut(|d| match prev_side {
-                Some(v) => d.insert_temp::<bool>(side_key, v),
+                Some(v) => {
+                    d.insert_temp::<bool>(side_key, v);
+                }
                 None => {
                     d.remove::<bool>(side_key);
                 }

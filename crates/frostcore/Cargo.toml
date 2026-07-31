@@ -12,7 +12,8 @@ egui = { workspace = true, default-features = false, features = ["default_fonts"
 # `src/features/{snarl,code_editor}`. Kept here (not in a sub-
 # Cargo.toml) because the vendored code compiles as part of the
 # frostcore crate directly.
-egui-scale = "0.3"
+egui-scale = "0.5"
+ahash = "0.8"
 slab = "0.4"
 smallvec = { version = "1.15", features = ["const_new"] }
 # Filled Fluent UI System Icons via iconflow. We only ask for the

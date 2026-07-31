@@ -12,9 +12,9 @@ egui = { workspace = true }
 
 [dev-dependencies]
 # `eframe` pairs the same egui version that frostcore builds
-# against (0.33). Used by the `demo` example to show how an
+# against (0.35). Used by the `demo` example to show how an
 # egui-only app wires in the frost theme + widgets.
-eframe = { version = "0.33", default-features = false, features = [
+eframe = { version = "0.35", default-features = false, features = [
     "default_fonts",
     # `wgpu` backend (instead of `glow`) — lets the demo run under
     # the same `nixVulkan` wrapper the Bevy example uses, so nix
@@ -32,7 +32,7 @@ eframe = { version = "0.33", default-features = false, features = [
 # platform was enabled." Add wgpu directly and turn on Vulkan
 # (Linux/Windows/Android) + Metal (macOS/iOS) — the combo `bevy`
 # also enables — so the demo works on every desktop platform.
-wgpu = { version = "27.0", default-features = false, features = [
+wgpu = { version = "29.0", default-features = false, features = [
     "std",
     "vulkan",
     "metal",

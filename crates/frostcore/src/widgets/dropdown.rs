@@ -67,7 +67,7 @@ pub fn dropdown(
 /// any sibling dropdowns in the same Ui.
 pub fn dropdown_control(
     ui: &mut egui::Ui,
-    id_salt: impl Hash,
+    id_salt: impl Hash + std::fmt::Debug,
     selected: &mut usize,
     options: &[&str],
     accent: egui::Color32,

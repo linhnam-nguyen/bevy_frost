@@ -1013,7 +1013,7 @@ fn setup_scene(
         Transform::from_xyz(5.0, 50.0, 5.0).looking_at(Vec3::ZERO, Vec3::Y),
         DirectionalLight {
             illuminance: 10_000.0,
-            shadows_enabled: true,
+            shadow_maps_enabled: true,
             ..default()
         },
         sun_shadow,
@@ -1091,7 +1091,7 @@ fn pick_cube(
     }
     if contexts
         .ctx_mut()
-        .map(|c| c.wants_pointer_input())
+        .map(|c| c.egui_wants_pointer_input())
         .unwrap_or(false)
     {
         return;
@@ -1156,7 +1156,7 @@ fn update_swatch_selection(
         let target_y = if is_sel { LIFT_Y } else { REST_Y };
         tr.translation.y += (target_y - tr.translation.y) * k;
 
-        if let Some(mat) = materials.get_mut(&mat_handle.0) {
+        if let Some(mut mat) = materials.get_mut(&mat_handle.0) {
             let base = cube.base_color.to_linear();
             let gain = if is_sel { 1.8 } else { 0.0 };
             mat.emissive = LinearRgba::new(

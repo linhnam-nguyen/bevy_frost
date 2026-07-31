@@ -47,7 +47,7 @@ use crate::maximize::maximizable;
 /// `Syntax` struct fields directly for other languages.
 pub fn frost_code_editor(
     ui: &mut egui::Ui,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
     text: &mut String,
     syntax: Syntax,
     accent: egui::Color32,

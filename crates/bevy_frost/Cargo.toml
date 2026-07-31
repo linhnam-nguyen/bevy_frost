@@ -28,7 +28,6 @@ bevy = { workspace = true, features = [
     "bevy_image",
     "bevy_gizmos",
     "bevy_gizmos_render",
-    "bevy_scene",
     "default_font",
     "tonemapping_luts",
     "smaa_luts",
@@ -51,9 +50,9 @@ mimalloc = { workspace = true }
 
 [dev-dependencies]
 # `bevy_glacial` — used by the demo example only (camera /
-# scene helpers). Pulled from git so the workspace doesn't need a
-# local checkout.
-bevy_glacial = { git = "https://github.com/bresilla/bevy_glacial.git" }
+# scene helpers). The sibling checkout is upgraded and tested with
+# this workspace on the same Bevy release.
+bevy_glacial = { path = "../../../bevy_glacial" }
 
 [[example]]
 name = "demo"

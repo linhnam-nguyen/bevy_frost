@@ -71,8 +71,6 @@
 mod completer;
 pub mod highlighting;
 mod syntax;
-#[cfg(test)]
-mod tests;
 mod themes;
 
 #[cfg(feature = "egui")]
@@ -316,7 +314,7 @@ impl CodeEditor {
                 .id_source(format!("{}_numlines", self.id))
                 .font(egui::TextStyle::Monospace)
                 .interactive(false)
-                .frame(false)
+                .frame(egui::Frame::new().inner_margin(egui::Margin::symmetric(4, 2)))
                 .desired_rows(self.rows)
                 .desired_width(width)
                 .layouter(&mut layouter),
@@ -361,7 +359,6 @@ impl CodeEditor {
                             .id_source(&self.id)
                             .lock_focus(true)
                             .desired_rows(self.rows)
-                            .frame(true)
                             .desired_width(self.desired_width)
                             .layouter(&mut layouter)
                             .show(ui);

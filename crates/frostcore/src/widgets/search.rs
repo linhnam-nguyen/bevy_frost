@@ -141,7 +141,7 @@ pub fn search_field(
     let mut resp = child.add(
         egui::TextEdit::singleline(text)
             .desired_width(text_rect.width())
-            .frame(false)
+            .frame(egui::Frame::new().inner_margin(egui::Margin::symmetric(4, 2)))
             .background_color(egui::Color32::TRANSPARENT)
             .text_color(dim_text)
             .hint_text(placeholder),

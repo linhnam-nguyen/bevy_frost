@@ -190,7 +190,6 @@ pub fn command_palette(
                 );
                 let edit = egui::TextEdit::singleline(&mut state.query)
                     .desired_width(f32::INFINITY)
-                    .frame(true)
                     .hint_text(hint_text)
                     .text_color(input_text_col)
                     .background_color(input_bg)

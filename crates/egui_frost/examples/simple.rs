@@ -289,7 +289,9 @@ impl Default for FrostApp {
 }
 
 impl eframe::App for FrostApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+    fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        let ctx = ui.ctx().clone();
+        let ctx = &ctx;
         // Theme must be re-applied every frame for accent / opacity
         // changes to take effect. The function de-dupes internally,
         // so stable values cost nothing.
@@ -301,7 +303,7 @@ impl eframe::App for FrostApp {
         // the floating panes have a backdrop.
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(egui::Color32::from_rgb(0x1A, 0x1A, 0x1C)))
-            .show(ctx, |ui| {
+            .show(ui, |ui| {
                 ui.vertical_centered(|ui| {
                     ui.add_space(40.0);
                     ui.heading("egui_frost");

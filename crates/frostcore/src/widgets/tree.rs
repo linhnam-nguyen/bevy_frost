@@ -163,7 +163,7 @@ pub struct TreeRowResponse {
 /// caller so the widget has no hidden storage.
 pub fn tree_row(
     ui: &mut egui::Ui,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
     depth: u32,
     expanded: Option<&mut bool>,
     icon: Option<&str>,

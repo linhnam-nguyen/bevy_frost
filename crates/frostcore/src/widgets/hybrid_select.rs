@@ -65,7 +65,7 @@ pub struct HybridSelectResponse {
 /// presentation — caller owns the state.
 pub fn hybrid_select_row(
     ui: &mut egui::Ui,
-    id_salt: impl std::hash::Hash,
+    id_salt: impl std::hash::Hash + std::fmt::Debug,
     label: &str,
     trailing: Option<&str>,
     selected: bool,
@@ -189,7 +189,7 @@ pub fn hybrid_select_row(
 /// building a dense list that should not double-stripe.
 pub fn hybrid_select_row_divided(
     ui: &mut egui::Ui,
-    id_salt: impl std::hash::Hash,
+    id_salt: impl std::hash::Hash + std::fmt::Debug,
     label: &str,
     trailing: Option<&str>,
     selected: bool,

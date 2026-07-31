@@ -579,15 +579,6 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     visuals.faint_bg_color      = glass_card;
     visuals.code_bg_color       = glass_card;
     visuals.override_text_color = Some(th.text_primary);
-    // Force the gamma-correct (linear) coverage→alpha curve for text in
-    // both modes. egui's dark-mode default is `TwoCoverageMinusCoverageSq`,
-    // which deliberately fattens glyph edges to make light text on dark
-    // backgrounds look bolder. On a saturated accent fill (yellow / cyan
-    // / lime) that fattened edge reads as a visible coloured halo around
-    // every glyph — the "border around the text" the user sees only when
-    // the accent is applied. `Linear` blends the coverage straight, so
-    // the AA edge is a single 1-px transition between text and bg.
-    visuals.text_alpha_from_coverage = egui::epaint::AlphaFromCoverage::Linear;
     visuals.selection.bg_fill   = tinted_surface(accent_col);
     visuals.selection.stroke    = egui::Stroke::new(stroke_w.max(1.0), accent_col);
     visuals.hyperlink_color     = accent_col;
@@ -619,7 +610,8 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     visuals.widgets.active         = widget(accent_col,  th.text_primary,   accent_col);
     visuals.widgets.open           = widget(glass_hover, th.text_primary,   th.border_inner);
 
-    let mut style = (*ctx.style()).clone();
+    let active_theme = ctx.theme();
+    let mut style = (*ctx.style_of(active_theme)).clone();
     style.visuals = visuals;
 
     // Slightly roomier controls — interacts at 20 px (was 18) and
@@ -654,6 +646,7 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // dragging every other widget bg with them.
     style.spacing.scroll = egui::style::ScrollStyle {
         floating: true,
+        content_margin: egui::Margin::ZERO,
         bar_width: 3.0,
         floating_width: 2.0,
         floating_allocated_width: 3.0,
@@ -667,6 +660,7 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
         dormant_handle_opacity:  0.55,
         active_handle_opacity:   0.85,
         interact_handle_opacity: 1.00,
+        fade: Default::default(),
     };
     // Rest: a dimmed-accent track handle that still belongs to the
     // accent family. Hover: full ACCENT_HOVER. Drag: ACCENT_PRESSED.
@@ -706,7 +700,7 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
         opts.parallel_tessellation = true;
     });
 
-    ctx.set_style(style);
+    ctx.set_style_of(active_theme, style);
 }
 
 /// Darker/muted version of an accent colour — used for "selected" row

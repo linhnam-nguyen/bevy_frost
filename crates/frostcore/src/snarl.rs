@@ -152,7 +152,7 @@ pub fn frost_snarl_style(accent: egui::Color32) -> SnarlStyle {
 /// plain `SnarlWidget` route keeps working.
 pub fn frost_snarl<T, V: SnarlViewer<T>>(
     ui: &mut egui::Ui,
-    id_salt: impl Hash + Copy,
+    id_salt: impl Hash + Copy + std::fmt::Debug,
     snarl: &mut Snarl<T>,
     viewer: &mut V,
     accent: egui::Color32,

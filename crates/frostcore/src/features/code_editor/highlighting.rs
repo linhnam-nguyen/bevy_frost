@@ -236,16 +236,21 @@ impl Token {
 use egui::text::LayoutJob;
 
 #[cfg(feature = "egui")]
-impl<T: Editor> egui::util::cache::ComputerMut<(&T, &str), LayoutJob> for Token {
+impl<T: Editor> egui::cache::ComputerMut<(&T, &str), LayoutJob> for Token {
     fn compute(&mut self, (cache, text): (&T, &str)) -> LayoutJob {
         self.highlight(cache, text)
     }
 }
 
 #[cfg(feature = "egui")]
-pub type HighlightCache = egui::util::cache::FrameCache<LayoutJob, Token>;
+pub type HighlightCache = egui::cache::FrameCache<LayoutJob, Token>;
 
 #[cfg(feature = "egui")]
 pub fn highlight<T: Editor>(ctx: &egui::Context, cache: &T, text: &str) -> LayoutJob {
-    ctx.memory_mut(|mem| mem.caches.cache::<HighlightCache>().get((cache, text)))
+    ctx.memory_mut(|mem| {
+        mem.caches
+            .cache::<HighlightCache>()
+            .get((cache, text))
+            .clone()
+    })
 }

@@ -29,8 +29,8 @@ mod egui_widgets {
     use super::FlexWidget;
     use super::{FlexInstance, FlexItem};
     use egui::widgets::{
-        Button, Checkbox, DragValue, Hyperlink, Image, ImageButton, Label, Link, ProgressBar,
-        RadioButton, Slider, Spinner, TextEdit,
+        Button, Checkbox, DragValue, Hyperlink, Image, Label, Link, ProgressBar, RadioButton,
+        Slider, Spinner, TextEdit,
     };
 
     macro_rules! impl_widget {
@@ -53,7 +53,6 @@ mod egui_widgets {
         Image<'_>,
         DragValue<'_>,
         Hyperlink,
-        ImageButton<'_>,
         ProgressBar,
         RadioButton<'_>,
         Link,

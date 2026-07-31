@@ -76,7 +76,7 @@ const RULE_W: f32 = 1.0;
 /// zero. Pre-allocating a sized rect bypasses that cap.
 pub fn row_separator_resize(
     ui: &mut egui::Ui,
-    id_salt: impl Hash,
+    id_salt: impl Hash + std::fmt::Debug,
     size: &mut f32,
     min: f32,
     max: f32,
