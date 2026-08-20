@@ -12,12 +12,15 @@
 
 use std::collections::HashMap;
 
-#[cfg(feature = "bevy")] use bevy::prelude::*;
+#[cfg(feature = "bevy")]
+use bevy::prelude::*;
 use egui;
 
-
 use super::kinds::{RibbonConstraint, RibbonKind};
-use super::paint::{paint_ribbon_button, paint_ribbon_glyph, ribbon_button_fg, EDGE_GAP, SIDE_BTN_GAP, SIDE_BTN_SIZE};
+use super::paint::{
+    EDGE_GAP, SIDE_BTN_GAP, SIDE_BTN_SIZE, paint_ribbon_button, paint_ribbon_glyph,
+    ribbon_button_fg,
+};
 
 // ─── Internal state ─────────────────────────────────────────────────
 
@@ -102,11 +105,7 @@ impl RibbonLayout {
             slot: default_slot,
         });
 
-        let is_dragging_this = self
-            .drag
-            .as_ref()
-            .map(|d| d.id == id)
-            .unwrap_or(false);
+        let is_dragging_this = self.drag.as_ref().map(|d| d.id == id).unwrap_or(false);
 
         let screen = ctx.content_rect();
 
@@ -136,10 +135,7 @@ impl RibbonLayout {
                 .as_ref()
                 .map(|d| d.cursor)
                 .unwrap_or_else(|| resting_rect.center());
-            let r = egui::Rect::from_center_size(
-                cursor,
-                egui::vec2(SIDE_BTN_SIZE, SIDE_BTN_SIZE),
-            );
+            let r = egui::Rect::from_center_size(cursor, egui::vec2(SIDE_BTN_SIZE, SIDE_BTN_SIZE));
             (r, egui::Order::Tooltip)
         } else {
             (resting_rect, egui::Order::Middle)
@@ -219,13 +215,8 @@ impl RibbonLayout {
             return; // Disallowed cross — snap back.
         }
 
-        let insert_slot = insertion_slot_under_cursor(
-            target_kind,
-            drag.cursor,
-            &self.placements,
-            id,
-            screen,
-        );
+        let insert_slot =
+            insertion_slot_under_cursor(target_kind, drag.cursor, &self.placements, id, screen);
 
         let source_kind = drag.origin_kind;
         let source_slot = drag.origin_slot;
@@ -284,10 +275,7 @@ pub(super) fn rect_for(kind: RibbonKind, slot: u32, total: u32, screen: egui::Re
     let slot_s = slot as f32 * (SIDE_BTN_SIZE + SIDE_BTN_GAP);
     match kind {
         RibbonKind::Left => egui::Rect::from_min_size(
-            egui::pos2(
-                screen.min.x + EDGE_GAP,
-                screen.min.y + EDGE_GAP + slot_s,
-            ),
+            egui::pos2(screen.min.x + EDGE_GAP, screen.min.y + EDGE_GAP + slot_s),
             egui::vec2(SIDE_BTN_SIZE, SIDE_BTN_SIZE),
         ),
         RibbonKind::Right => egui::Rect::from_min_size(
@@ -386,9 +374,8 @@ pub(super) fn effective_visual(
     drag: Option<&DragState>,
     screen: egui::Rect,
 ) -> (RibbonKind, u32, u32) {
-    let raw_total = |kind: RibbonKind| -> u32 {
-        placements.values().filter(|p| p.kind == kind).count() as u32
-    };
+    let raw_total =
+        |kind: RibbonKind| -> u32 { placements.values().filter(|p| p.kind == kind).count() as u32 };
 
     let Some(drag) = drag else {
         return (placement.kind, placement.slot, raw_total(placement.kind));
@@ -402,13 +389,7 @@ pub(super) fn effective_visual(
 
     let source = drag.origin_kind;
     let src_slot = drag.origin_slot;
-    let insert = insertion_slot_under_cursor(
-        target,
-        drag.cursor,
-        placements,
-        &drag.id,
-        screen,
-    );
+    let insert = insertion_slot_under_cursor(target, drag.cursor, placements, &drag.id, screen);
 
     let kind = placement.kind;
     let mut slot = placement.slot;

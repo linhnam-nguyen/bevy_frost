@@ -39,8 +39,8 @@ pub mod drag;
 pub mod dropdown;
 pub mod foldable;
 pub mod group;
-pub mod icon;
 pub mod hybrid_select;
+pub mod icon;
 pub mod layout;
 pub mod progressbar;
 pub mod row;
@@ -52,7 +52,7 @@ pub mod subsection;
 pub mod toggle;
 pub mod tree;
 
-pub use anim_button::{animated_button, FillStyle};
+pub use anim_button::{FillStyle, animated_button};
 pub use button::{card_button, wide_button};
 pub use caption::{keybinding_row, sub_caption};
 pub use chip::{chip, chip_colored};
@@ -70,25 +70,21 @@ pub fn row_separator(ui: &mut egui::Ui) {
 }
 pub use foldable::section;
 pub use group::group_frame;
-pub use icon::{icon, icon_button, ICON_BODY_SIZE};
 pub use hybrid_select::{
-    hybrid_select_row, hybrid_select_row_divided, HybridSelectResponse, HYBRID_SELECT_ROW_H,
+    HYBRID_SELECT_ROW_H, HybridSelectResponse, hybrid_select_row, hybrid_select_row_divided,
 };
+pub use icon::{ICON_BODY_SIZE, icon, icon_button};
 pub use layout::{
-    dual_pane, dual_pane_labelled, stacked_pane, stacked_pane_labelled, DUAL_PANE_LEFT_FRACTION,
+    DUAL_PANE_LEFT_FRACTION, dual_pane, dual_pane_labelled, stacked_pane, stacked_pane_labelled,
 };
-pub use progressbar::{
-    pretty_progressbar, pretty_progressbar_text, progressbar_control,
-};
+pub use progressbar::{pretty_progressbar, pretty_progressbar_text, progressbar_control};
 pub use row::{
-    axis_readout_row, badge_row, labelled_row, labelled_row_custom_left, readout_row,
-    LABEL_COL_WIDTH,
+    LABEL_COL_WIDTH, axis_readout_row, badge_row, labelled_row, labelled_row_custom_left,
+    readout_row,
 };
-pub use search::search_field;
+pub use search::{search_field, search_field_with_clear};
 pub use slider::{pretty_slider, slider_control};
 pub use splitter::row_separator_resize;
-pub use subsection::{subsection, SUBSECTION_BODY_INDENT};
+pub use subsection::{SUBSECTION_BODY_INDENT, subsection};
 pub use toggle::{toggle, toggle_control};
-pub use tree::{
-    tree_row, TreeIconKind, TreeIconSlot, TreeRowResponse, TREE_INDENT, TREE_ROW_H,
-};
+pub use tree::{TREE_INDENT, TREE_ROW_H, TreeIconKind, TreeIconSlot, TreeRowResponse, tree_row};

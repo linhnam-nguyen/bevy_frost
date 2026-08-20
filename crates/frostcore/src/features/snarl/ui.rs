@@ -16,7 +16,9 @@ use egui::{
 use egui_scale::EguiScale;
 use smallvec::SmallVec;
 
-use crate::features::snarl::{InPin, InPinId, Node, NodeId, OutPin, OutPinId, Snarl, ui::wire::WireId};
+use crate::features::snarl::{
+    InPin, InPinId, Node, NodeId, OutPin, OutPinId, Snarl, ui::wire::WireId,
+};
 
 mod background_pattern;
 mod pin;
@@ -2556,8 +2558,7 @@ impl<T> Snarl<T> {
         style: &SnarlStyle,
         id_salt: impl Hash + std::fmt::Debug,
         ui: &mut Ui,
-    )
-    where
+    ) where
         V: SnarlViewer<T>,
     {
         show_snarl(

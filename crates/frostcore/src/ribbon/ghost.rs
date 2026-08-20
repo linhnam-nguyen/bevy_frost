@@ -6,20 +6,16 @@
 
 use crate::style::AccentColor;
 
-use super::layout::{
-    insertion_slot_under_cursor, rect_for, ribbon_under_cursor, RibbonLayout,
-};
+use super::layout::{RibbonLayout, insertion_slot_under_cursor, rect_for, ribbon_under_cursor};
 use super::paint::SIDE_BTN_SIZE;
 
 /// Paint the ghost slot under the cursor if a drag is in progress.
 /// No-op when no drag is active or when the cursor is over a
 /// ribbon the dragged button's constraint forbids.
-pub fn paint_drop_ghost(
-    ctx: &egui::Context,
-    layout: &RibbonLayout,
-    accent: AccentColor,
-) {
-    let Some(drag) = layout.drag.as_ref() else { return };
+pub fn paint_drop_ghost(ctx: &egui::Context, layout: &RibbonLayout, accent: AccentColor) {
+    let Some(drag) = layout.drag.as_ref() else {
+        return;
+    };
 
     let screen = ctx.content_rect();
     let Some(target_kind) = ribbon_under_cursor(drag.cursor, screen) else {
@@ -48,18 +44,10 @@ pub fn paint_drop_ghost(
 
     let rect = rect_for(target_kind, target_slot, total_visible, screen);
 
-    let ghost_fill = egui::Color32::from_rgba_unmultiplied(
-        accent.0.r(),
-        accent.0.g(),
-        accent.0.b(),
-        40,
-    );
-    let ghost_stroke = egui::Color32::from_rgba_unmultiplied(
-        accent.0.r(),
-        accent.0.g(),
-        accent.0.b(),
-        180,
-    );
+    let ghost_fill =
+        egui::Color32::from_rgba_unmultiplied(accent.0.r(), accent.0.g(), accent.0.b(), 40);
+    let ghost_stroke =
+        egui::Color32::from_rgba_unmultiplied(accent.0.r(), accent.0.g(), accent.0.b(), 180);
 
     egui::Area::new(egui::Id::new("ribbon_drop_ghost"))
         .order(egui::Order::Middle)

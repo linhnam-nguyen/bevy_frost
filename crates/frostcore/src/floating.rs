@@ -36,7 +36,7 @@
 
 use egui;
 
-use crate::style::{glass_alpha_window, glass_fill, BORDER_SUBTLE};
+use crate::style::{BORDER_SUBTLE, glass_alpha_window, glass_fill};
 
 // Ribbon layout constants we need here. Kept as locals rather than
 // pulling `ribbon::paint` into the public prelude — the numbers
@@ -221,9 +221,7 @@ impl<'a> PaneBuilder<'a> {
         // section. The ghost is a same-sized accent-fill rectangle
         // marking exactly where the held section will snap on
         // release.
-        if let (Some(dragged_id), Some(cursor)) =
-            (self.drag.item.as_deref(), self.drag.cursor)
-        {
+        if let (Some(dragged_id), Some(cursor)) = (self.drag.item.as_deref(), self.drag.cursor) {
             let target = compute_target_among_others(&self.cached_rects, dragged_id, cursor.y);
             if self.non_dragged_count == target {
                 paint_ghost_gap(self.ui, &self.cached_rects, dragged_id, self.accent);
@@ -406,8 +404,7 @@ impl<'a> PaneBuilder<'a> {
                 drag.cursor = Some(p);
             }
         }
-        let drag_stopped = drag.item.is_some()
-            && ui.ctx().input(|i| i.pointer.any_released());
+        let drag_stopped = drag.item.is_some() && ui.ctx().input(|i| i.pointer.any_released());
 
         // End-case ghost gap: if the cursor's target slot is past
         // every rendered section, paint the ghost AFTER them. The
@@ -433,16 +430,19 @@ impl<'a> PaneBuilder<'a> {
             if let (Some(dragged_id), Some(cursor)) = (drag.item.clone(), drag.cursor) {
                 let target_idx = compute_target_among_others(&cached_rects, &dragged_id, cursor.y);
                 let key = order_key(pane_id);
-                let mut order: Vec<String> =
-                    ui.ctx().data(|d| d.get_temp(key)).unwrap_or_default();
+                let mut order: Vec<String> = ui.ctx().data(|d| d.get_temp(key)).unwrap_or_default();
                 // Build the non-dragged sequence and insert the
                 // dragged id at the target slot.
-                let mut new_order: Vec<String> =
-                    order.iter().filter(|id| **id != dragged_id).cloned().collect();
+                let mut new_order: Vec<String> = order
+                    .iter()
+                    .filter(|id| **id != dragged_id)
+                    .cloned()
+                    .collect();
                 let clamped = target_idx.min(new_order.len());
                 new_order.insert(clamped, dragged_id);
                 order = new_order;
-                ui.ctx().data_mut(|d| d.insert_temp::<Vec<String>>(key, order));
+                ui.ctx()
+                    .data_mut(|d| d.insert_temp::<Vec<String>>(key, order));
             }
             drag = SectionDragState::default();
             ui.ctx().request_repaint();
@@ -465,11 +465,7 @@ impl<'a> PaneBuilder<'a> {
             .collect();
         if let Some(dragged_id) = drag.item.as_deref() {
             if !cache.iter().any(|cs| cs.id == dragged_id) {
-                if let Some(prev) = cached_rects
-                    .iter()
-                    .find(|cs| cs.id == dragged_id)
-                    .cloned()
-                {
+                if let Some(prev) = cached_rects.iter().find(|cs| cs.id == dragged_id).cloned() {
                     cache.push(prev);
                 }
             }
@@ -484,13 +480,7 @@ impl<'a> PaneBuilder<'a> {
         // what you close, layout clips at the body bottom if
         // everything's open at once. The dragged-section skip,
         // ghost-gap, and rect-cache work above is unaffected.
-        let _ = (
-            &rendered,
-            body_rect,
-            &drag,
-            just_toggled_id,
-            pane_id,
-        );
+        let _ = (&rendered, body_rect, &drag, just_toggled_id, pane_id);
     }
 }
 
@@ -540,12 +530,7 @@ fn compute_target_among_others(cache: &RectCache, dragged: &str, cursor_y: f32) 
 /// `radius::MD` corner) so the two drag UIs feel like one family.
 /// Allocates the rect so layout flows around it; height comes from
 /// the dragged section's cached size.
-fn paint_ghost_gap(
-    ui: &mut egui::Ui,
-    cache: &RectCache,
-    dragged: &str,
-    accent: egui::Color32,
-) {
+fn paint_ghost_gap(ui: &mut egui::Ui, cache: &RectCache, dragged: &str, accent: egui::Color32) {
     let h = cache
         .iter()
         .find(|cs| cs.id == dragged)
@@ -602,13 +587,14 @@ fn paint_drag_preview(
                     crate::style::glass_alpha_card(),
                 ))
                 .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_md))
-                .stroke(egui::Stroke::new(crate::style::theme().border_width, crate::style::widget_border(accent)))
+                .stroke(egui::Stroke::new(
+                    crate::style::theme().border_width,
+                    crate::style::widget_border(accent),
+                ))
                 .show(ui, |ui| {
                     let (rect, _) = ui.allocate_exact_size(size, egui::Sense::hover());
-                    let title_widget = egui::WidgetText::from(crate::style::section_caps(
-                        &cs.title,
-                        accent,
-                    ));
+                    let title_widget =
+                        egui::WidgetText::from(crate::style::section_caps(&cs.title, accent));
                     let galley = title_widget.into_galley(
                         ui,
                         Some(egui::TextWrapMode::Extend),
@@ -640,16 +626,23 @@ pub fn floating_window(
     accent: egui::Color32,
     add_contents: impl FnOnce(&mut PaneBuilder),
 ) {
-    let on_right_side = matches!(
-        anchor,
-        egui::Align2::RIGHT_TOP | egui::Align2::RIGHT_BOTTOM
-    );
+    let on_right_side = matches!(anchor, egui::Align2::RIGHT_TOP | egui::Align2::RIGHT_BOTTOM);
     let scope = egui::Id::new(if on_right_side {
         "frost_panel_width_right"
     } else {
         "frost_panel_width_left"
     });
-    floating_window_scoped(ctx, id, title, anchor, size, open, accent, scope, add_contents)
+    floating_window_scoped(
+        ctx,
+        id,
+        title,
+        anchor,
+        size,
+        open,
+        accent,
+        scope,
+        add_contents,
+    )
 }
 
 /// Same as [`floating_window`] but the dim-storage key is supplied
@@ -686,9 +679,7 @@ pub fn floating_window_scoped(
     // handle).
     let bottom_anchored = matches!(
         anchor,
-        egui::Align2::LEFT_BOTTOM
-            | egui::Align2::CENTER_BOTTOM
-            | egui::Align2::RIGHT_BOTTOM
+        egui::Align2::LEFT_BOTTOM | egui::Align2::CENTER_BOTTOM | egui::Align2::RIGHT_BOTTOM
     );
 
     let width_id = width_scope;
@@ -699,10 +690,8 @@ pub fn floating_window_scoped(
     // than the visible area.
     let screen = ctx.content_rect();
     let side_inset = EDGE_GAP + SIDE_BTN_SIZE + RAIL_PANEL_GAP;
-    let max_allowed_w = (screen.width() - side_inset - EDGE_GAP)
-        .clamp(MIN_PANEL_W, MAX_PANEL_W);
-    let max_allowed_h = (screen.height() - 2.0 * EDGE_GAP)
-        .clamp(MIN_PANEL_H, MAX_PANEL_H);
+    let max_allowed_w = (screen.width() - side_inset - EDGE_GAP).clamp(MIN_PANEL_W, MAX_PANEL_W);
+    let max_allowed_h = (screen.height() - 2.0 * EDGE_GAP).clamp(MIN_PANEL_H, MAX_PANEL_H);
 
     let stored_width: f32 = ctx
         .data(|d| d.get_temp::<f32>(width_id))
@@ -777,15 +766,27 @@ pub fn floating_window_scoped(
     // and each section will render its own opaque card so the gap
     // *between* sections shows the scene below.
     let pane_fill_col = if crate::style::theme().pane_fill_visible {
-        glass_fill(crate::style::pane_fill(accent), accent, glass_alpha_window())
+        glass_fill(
+            crate::style::pane_fill(accent),
+            accent,
+            glass_alpha_window(),
+        )
     } else {
         egui::Color32::TRANSPARENT
     };
     let frame = egui::Frame {
-        inner_margin: egui::Margin { left: 2, right: 2, top: 2, bottom: 2 },
+        inner_margin: egui::Margin {
+            left: 2,
+            right: 2,
+            top: 2,
+            bottom: 2,
+        },
         outer_margin: egui::Margin::ZERO,
         fill: pane_fill_col,
-        stroke: egui::Stroke::new(crate::style::theme().border_width, crate::style::widget_border(accent)),
+        stroke: egui::Stroke::new(
+            crate::style::theme().border_width,
+            crate::style::widget_border(accent),
+        ),
         corner_radius: egui::CornerRadius::same(crate::style::theme().radius_lg),
         shadow: egui::epaint::Shadow {
             offset: [0, crate::style::theme().pane_shadow_y],
@@ -920,18 +921,13 @@ pub fn floating_window_scoped(
                     rect.max.x - PIP_INSET - PIP_SIZE
                 };
                 let pip_rect = egui::Rect::from_min_size(
-                    egui::pos2(
-                        pip_x.round(),
-                        (rect.center().y - PIP_SIZE * 0.5).round(),
-                    ),
+                    egui::pos2(pip_x.round(), (rect.center().y - PIP_SIZE * 0.5).round()),
                     egui::vec2(PIP_SIZE, PIP_SIZE),
                 );
-                ui.painter().rect_filled(
-                    pip_rect,
-                    egui::CornerRadius::ZERO,
-                    pip_color,
-                );
-                ui.ctx().request_repaint_after(std::time::Duration::from_millis(33));
+                ui.painter()
+                    .rect_filled(pip_rect, egui::CornerRadius::ZERO, pip_color);
+                ui.ctx()
+                    .request_repaint_after(std::time::Duration::from_millis(33));
             }
             // Skip the title hairline entirely under themes that
             // don't want it (GAME: no horizontal rule under the
@@ -940,7 +936,10 @@ pub fn floating_window_scoped(
                 ui.painter().hline(
                     rect.min.x..=rect.max.x,
                     rect.max.y + 3.0,
-                    egui::Stroke::new(crate::style::theme().border_width, crate::style::widget_border(accent)),
+                    egui::Stroke::new(
+                        crate::style::theme().border_width,
+                        crate::style::widget_border(accent),
+                    ),
                 );
             }
             ui.add_space(6.0);
@@ -986,8 +985,7 @@ pub fn floating_window_scoped(
             // runs so a left-anchored pane rendered next doesn't see
             // stale data.
             let side_key = egui::Id::new("frost_current_pane_right_anchored");
-            let prev_side: Option<bool> =
-                pane.ui.ctx().data(|d| d.get_temp(side_key));
+            let prev_side: Option<bool> = pane.ui.ctx().data(|d| d.get_temp(side_key));
             pane.ui
                 .ctx()
                 .data_mut(|d| d.insert_temp::<bool>(side_key, on_right_side));

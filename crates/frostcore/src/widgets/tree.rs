@@ -116,7 +116,11 @@ pub struct TreeIconSlot<'a> {
 impl<'a> TreeIconSlot<'a> {
     /// Shorthand: `TreeIconSlot::new(kind, &mut flag)` with no tooltip.
     pub fn new(kind: TreeIconKind, state: &'a mut bool) -> Self {
-        Self { kind, state, tooltip: None }
+        Self {
+            kind,
+            state,
+            tooltip: None,
+        }
     }
 
     /// Builder-style tooltip setter.
@@ -182,8 +186,14 @@ pub fn tree_row(
     let bg_anchor = ui.painter().add(egui::Shape::Noop);
     let guide_anchor = ui.painter().add(egui::Shape::Noop);
 
-    let (rect, body_rect, chevron_rect_opt, icon_rect_opt, slot_rects) =
-        compute_row_rects(ui, w, depth, expanded.is_some(), icon.is_some(), slots.len());
+    let (rect, body_rect, chevron_rect_opt, icon_rect_opt, slot_rects) = compute_row_rects(
+        ui,
+        w,
+        depth,
+        expanded.is_some(),
+        icon.is_some(),
+        slots.len(),
+    );
 
     // Interactions — body, chevron, per-slot icons. Each has its own
     // id salt so clicks on the gutter never leak into body selection
@@ -215,9 +225,8 @@ pub fn tree_row(
 
     // Background fill: paint under everything via the reserved slot.
     let any_slot_hovered = icon_responses.iter().any(|r| r.hovered());
-    let hovered = body.hovered()
-        || chevron.as_ref().map_or(false, |c| c.hovered())
-        || any_slot_hovered;
+    let hovered =
+        body.hovered() || chevron.as_ref().map_or(false, |c| c.hovered()) || any_slot_hovered;
     // Selected and hover use the theme-aware row helpers so they
     // remain visually distinct on every theme + accent combo.
     let bg_shape = if selected {
@@ -243,12 +252,8 @@ pub fn tree_row(
     // so light variants flip from the dark default to a paler grey
     // (otherwise indent guides paint near-black on white panels).
     let guide_base = crate::style::theme().border_subtle;
-    let guide_color = egui::Color32::from_rgba_unmultiplied(
-        guide_base.r(),
-        guide_base.g(),
-        guide_base.b(),
-        90,
-    );
+    let guide_color =
+        egui::Color32::from_rgba_unmultiplied(guide_base.r(), guide_base.g(), guide_base.b(), 90);
     let mut guides = Vec::with_capacity(depth as usize);
     for d in 0..depth {
         let x = rect.min.x + ROW_PAD_L + d as f32 * TREE_INDENT + CHEVRON_W * 0.5;
@@ -281,10 +286,9 @@ pub fn tree_row(
     let glyph_col = crate::style::section_title_color(accent);
     let mut chevron_shift_clicked = false;
     if let (Some(exp), Some(cr)) = (expanded, chevron_rect_opt) {
-        let how_open = ui.ctx().animate_bool_responsive(
-            ui.id().with(("frost_tree_chev_anim", id_salt)),
-            *exp,
-        );
+        let how_open = ui
+            .ctx()
+            .animate_bool_responsive(ui.id().with(("frost_tree_chev_anim", id_salt)), *exp);
         paint_chevron(ui, cr, how_open, glyph_col);
         if let Some(ref cresp) = chevron {
             if cresp.clicked() {
@@ -361,7 +365,10 @@ pub fn tree_row(
             ui.painter().layout_job(job)
         };
         ui.painter().galley(
-            egui::pos2(label_rect.min.x, label_rect.center().y - galley.size().y * 0.5),
+            egui::pos2(
+                label_rect.min.x,
+                label_rect.center().y - galley.size().y * 0.5,
+            ),
             galley,
             label_color,
         );
@@ -413,10 +420,7 @@ fn compute_row_rects(
     Option<egui::Rect>,
     Vec<egui::Rect>,
 ) {
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(w, TREE_ROW_H),
-        egui::Sense::hover(),
-    );
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(w, TREE_ROW_H), egui::Sense::hover());
     let left_start = rect.min.x + ROW_PAD_L + depth as f32 * TREE_INDENT;
     let chevron_rect = if has_chevron {
         Some(egui::Rect::from_min_size(
@@ -462,10 +466,8 @@ fn compute_row_rects(
         slot_rects.reverse();
     }
 
-    let body_rect = egui::Rect::from_min_max(
-        rect.min,
-        egui::pos2(rect.max.x - gutter_w, rect.max.y),
-    );
+    let body_rect =
+        egui::Rect::from_min_max(rect.min, egui::pos2(rect.max.x - gutter_w, rect.max.y));
     (rect, body_rect, chevron_rect, icon_rect, slot_rects)
 }
 

@@ -6,7 +6,8 @@
 //! opposite rail plays exclusively with whatever already lived
 //! there.
 
-#[cfg(feature = "bevy")] use bevy::prelude::*;
+#[cfg(feature = "bevy")]
+use bevy::prelude::*;
 
 use super::kinds::RibbonKind;
 use super::layout::RibbonLayout;

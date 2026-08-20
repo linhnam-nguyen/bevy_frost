@@ -11,12 +11,12 @@
 
 mod flex_widget;
 
-pub use flex_widget::FlexWidget;
 use egui::emath::{GuiRounding, TSTransform};
 use egui::{
     Align, Align2, Direction, Frame, Id, InnerResponse, Layout, Margin, Pos2, Rect, Response,
     Sense, Ui, UiBuilder, Vec2, Widget,
 };
+pub use flex_widget::FlexWidget;
 use std::fmt::Debug;
 use std::mem;
 

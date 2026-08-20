@@ -69,96 +69,98 @@ pub fn subsection(
                 egui::Color32::TRANSPARENT,
                 glass_alpha_group(),
             ))
-            .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_widget))
-            .stroke(egui::Stroke::new(crate::style::theme().border_width, border))
+            .corner_radius(egui::CornerRadius::same(
+                crate::style::theme().radius_widget,
+            ))
+            .stroke(egui::Stroke::new(
+                crate::style::theme().border_width,
+                border,
+            ))
             .inner_margin(crate::style::section_padding())
     } else {
         egui::Frame::new().inner_margin(crate::style::section_padding())
     };
     frame.show(ui, |ui| {
-            ui.allocate_ui_with_layout(
-                egui::vec2(inner_w, 0.0),
-                egui::Layout::top_down(egui::Align::Min),
-                |ui| {
-                    ui.set_width(inner_w);
-                    let clip = ui.clip_rect().intersect(egui::Rect::from_min_size(
-                        ui.min_rect().min,
-                        egui::vec2(inner_w, f32::INFINITY),
-                    ));
-                    ui.set_clip_rect(clip);
+        ui.allocate_ui_with_layout(
+            egui::vec2(inner_w, 0.0),
+            egui::Layout::top_down(egui::Align::Min),
+            |ui| {
+                ui.set_width(inner_w);
+                let clip = ui.clip_rect().intersect(egui::Rect::from_min_size(
+                    ui.min_rect().min,
+                    egui::vec2(inner_w, f32::INFINITY),
+                ));
+                ui.set_clip_rect(clip);
 
-                    // Kill vertical between-widget spacing so title,
-                    // subtitle, and body stack hair-tight. Each widget
-                    // inside the body still controls its own trailing
-                    // separator so rows don't touch.
-                    ui.spacing_mut().item_spacing.y = 0.0;
+                // Kill vertical between-widget spacing so title,
+                // subtitle, and body stack hair-tight. Each widget
+                // inside the body still controls its own trailing
+                // separator so rows don't touch.
+                ui.spacing_mut().item_spacing.y = 0.0;
 
-                    let id = ui.make_persistent_id(id_salt);
-                    let mut state = egui::collapsing_header::CollapsingState::load_with_default_open(
-                        ui.ctx(),
-                        id,
-                        default_open,
-                    );
+                let id = ui.make_persistent_id(id_salt);
+                let mut state = egui::collapsing_header::CollapsingState::load_with_default_open(
+                    ui.ctx(),
+                    id,
+                    default_open,
+                );
 
-                    // Header: chevron pinned to the TOP of the row
-                    // (via `horizontal_top` — `horizontal` centres, so
-                    // the chevron would drift between the two text
-                    // lines when a subtitle is present). Title +
-                    // subtitle live in a nested vertical block with
-                    // `item_spacing.y = 0` so the two labels hug hair-
-                    // tight against each other.
-                    ui.horizontal_top(|ui| {
-                        state.show_toggle_button(
-                            ui,
-                            egui::collapsing_header::paint_default_icon,
-                        );
-                        ui.vertical(|ui| {
-                            ui.spacing_mut().item_spacing.y = 0.0;
-                            let title_resp = ui.add(
-                                egui::Label::new(
-                                    egui::RichText::new(title)
-                                        .strong()
-                                        .size(font::BODY)
-                                        .color(crate::style::on_section()),
-                                )
-                                .sense(egui::Sense::click()),
-                            );
-                            if title_resp.clicked() {
-                                state.toggle(ui);
-                            }
-                            if let Some(sub) = subtitle {
-                                ui.label(
-                                    egui::RichText::new(sub)
-                                        .size(font::CAPTION - 1.0)
-                                        .italics()
-                                        .color(crate::style::on_section_dim()),
-                                );
-                            }
-                        });
-                    });
-
-                    state.show_body_unindented(ui, |ui| {
+                // Header: chevron pinned to the TOP of the row
+                // (via `horizontal_top` — `horizontal` centres, so
+                // the chevron would drift between the two text
+                // lines when a subtitle is present). Title +
+                // subtitle live in a nested vertical block with
+                // `item_spacing.y = 0` so the two labels hug hair-
+                // tight against each other.
+                ui.horizontal_top(|ui| {
+                    state.show_toggle_button(ui, egui::collapsing_header::paint_default_icon);
+                    ui.vertical(|ui| {
                         ui.spacing_mut().item_spacing.y = 0.0;
-                        // Symmetric inset — left gutter via
-                        // `add_space`, right gutter via clamping the
-                        // vertical's max width to `parent_w - 2 *
-                        // SUBSECTION_BODY_INDENT`. Without the right
-                        // clamp, the body ran all the way to the
-                        // subsection frame's edge while the left had
-                        // a visible indent.
-                        let parent_w = ui.available_width();
-                        let inner_w = (parent_w - SUBSECTION_BODY_INDENT * 2.0).max(0.0);
-                        ui.horizontal(|ui| {
-                            ui.add_space(SUBSECTION_BODY_INDENT);
-                            ui.vertical(|ui| {
-                                ui.set_max_width(inner_w);
-                                body(ui);
-                            });
+                        let title_resp = ui.add(
+                            egui::Label::new(
+                                egui::RichText::new(title)
+                                    .strong()
+                                    .size(font::BODY)
+                                    .color(crate::style::on_section()),
+                            )
+                            .sense(egui::Sense::click()),
+                        );
+                        if title_resp.clicked() {
+                            state.toggle(ui);
+                        }
+                        if let Some(sub) = subtitle {
+                            ui.label(
+                                egui::RichText::new(sub)
+                                    .size(font::CAPTION - 1.0)
+                                    .italics()
+                                    .color(crate::style::on_section_dim()),
+                            );
+                        }
+                    });
+                });
+
+                state.show_body_unindented(ui, |ui| {
+                    ui.spacing_mut().item_spacing.y = 0.0;
+                    // Symmetric inset — left gutter via
+                    // `add_space`, right gutter via clamping the
+                    // vertical's max width to `parent_w - 2 *
+                    // SUBSECTION_BODY_INDENT`. Without the right
+                    // clamp, the body ran all the way to the
+                    // subsection frame's edge while the left had
+                    // a visible indent.
+                    let parent_w = ui.available_width();
+                    let inner_w = (parent_w - SUBSECTION_BODY_INDENT * 2.0).max(0.0);
+                    ui.horizontal(|ui| {
+                        ui.add_space(SUBSECTION_BODY_INDENT);
+                        ui.vertical(|ui| {
+                            ui.set_max_width(inner_w);
+                            body(ui);
                         });
                     });
-                },
-            );
-        });
+                });
+            },
+        );
+    });
 
     // Trailing divider so stacked subsections breathe and share the
     // "every module ends with a separator" rhythm.

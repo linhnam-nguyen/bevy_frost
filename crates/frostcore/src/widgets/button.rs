@@ -7,8 +7,7 @@ use egui;
 use crate::style::{glass_alpha_card, widget_border};
 
 use super::shared::{
-    flush_pending_separator, lerp_color, paint_click_pulse, press_depress_amount,
-    widget_separator,
+    flush_pending_separator, lerp_color, paint_click_pulse, press_depress_amount, widget_separator,
 };
 
 // ─── Wide button ────────────────────────────────────────────────────
@@ -102,7 +101,13 @@ pub fn card_button(
     let text_right = rect.max.x - (EDGE_PAD + GLYPH_COL + GLYPH_GAP);
     let max_w = (text_right - text_left).max(0.0);
 
-    let name_galley = elided_galley(ui, name, egui::FontId::proportional(12.0), primary_col, max_w);
+    let name_galley = elided_galley(
+        ui,
+        name,
+        egui::FontId::proportional(12.0),
+        primary_col,
+        max_w,
+    );
     let subtitle_galley = elided_galley(
         ui,
         subtitle,
@@ -177,14 +182,13 @@ fn paint_accent_bg(
         // below the panel's brightness.
         let target = crate::style::surface_lift_target(body_acc);
         let solid = lerp_color(base, target, tint);
-        egui::Color32::from_rgba_unmultiplied(
-            solid.r(),
-            solid.g(),
-            solid.b(),
-            glass_alpha_card(),
-        )
+        egui::Color32::from_rgba_unmultiplied(solid.r(), solid.g(), solid.b(), glass_alpha_card())
     };
-    let border_col = if resp.hovered() { accent } else { widget_border(accent) };
+    let border_col = if resp.hovered() {
+        accent
+    } else {
+        widget_border(accent)
+    };
     let painter_clip = ui.painter_at(rect.expand(8.0));
     painter_clip.rect(
         painted_rect,

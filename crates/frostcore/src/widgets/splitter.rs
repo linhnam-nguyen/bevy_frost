@@ -93,10 +93,7 @@ pub fn row_separator_resize(
     // owns the click/drag id so the caller's id_salt is the stable
     // anchor (no id collision with `allocate_exact_size`'s auto-id
     // counter).
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(w, STRIP_H),
-        egui::Sense::hover(),
-    );
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(w, STRIP_H), egui::Sense::hover());
     let id = ui.id().with(("frost_row_sep_resize", id_salt));
     let resp = ui.interact(rect, id, egui::Sense::drag());
 
@@ -141,16 +138,10 @@ pub fn row_separator_resize(
         // with a small gap around the dots so the two don't kiss.
         let grip_half = DOT_SPACING + DOT_R + 3.0;
         let stroke = egui::Stroke::new(RULE_W, ink);
-        ui.painter().hline(
-            (rect.left() + 2.0)..=(mid.x - grip_half),
-            mid.y,
-            stroke,
-        );
-        ui.painter().hline(
-            (mid.x + grip_half)..=(rect.right() - 2.0),
-            mid.y,
-            stroke,
-        );
+        ui.painter()
+            .hline((rect.left() + 2.0)..=(mid.x - grip_half), mid.y, stroke);
+        ui.painter()
+            .hline((mid.x + grip_half)..=(rect.right() - 2.0), mid.y, stroke);
     }
     resp
 }

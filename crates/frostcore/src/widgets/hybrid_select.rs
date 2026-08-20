@@ -84,19 +84,14 @@ pub fn hybrid_select_row(
 
     // Reserve the whole row with `hover` so sub-rects own click
     // routing — same trick egui uses internally for compound widgets.
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(w, HYBRID_SELECT_ROW_H),
-        egui::Sense::hover(),
-    );
+    let (rect, _) =
+        ui.allocate_exact_size(egui::vec2(w, HYBRID_SELECT_ROW_H), egui::Sense::hover());
 
     let radio_rect = egui::Rect::from_min_size(
         egui::pos2(rect.max.x - RADIO_SLOT_W - RADIO_PAD_R, rect.min.y),
         egui::vec2(RADIO_SLOT_W, rect.height()),
     );
-    let body_rect = egui::Rect::from_min_max(
-        rect.min,
-        egui::pos2(radio_rect.min.x, rect.max.y),
-    );
+    let body_rect = egui::Rect::from_min_max(rect.min, egui::pos2(radio_rect.min.x, rect.max.y));
 
     let body = ui.interact(
         body_rect,

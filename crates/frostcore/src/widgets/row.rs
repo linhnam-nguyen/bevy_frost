@@ -16,11 +16,7 @@ use crate::style::body_label;
 pub const LABEL_COL_WIDTH: f32 = 140.0;
 
 /// Label on the left, control(s) right-aligned on the right.
-pub fn labelled_row(
-    ui: &mut egui::Ui,
-    label: &str,
-    right: impl FnOnce(&mut egui::Ui),
-) {
+pub fn labelled_row(ui: &mut egui::Ui, label: &str, right: impl FnOnce(&mut egui::Ui)) {
     labelled_row_custom_left(
         ui,
         |ui| {
@@ -87,12 +83,7 @@ pub fn readout_row(ui: &mut egui::Ui, label: &str, value: &str) {
 /// Each entry of `badges` becomes a [`chip`](super::chip::chip),
 /// rendered right-to-left so they hug the right gutter in the
 /// same order as the slice.
-pub fn badge_row(
-    ui: &mut egui::Ui,
-    label: &str,
-    badges: &[&str],
-    accent: egui::Color32,
-) {
+pub fn badge_row(ui: &mut egui::Ui, label: &str, badges: &[&str], accent: egui::Color32) {
     flush_pending_separator(ui);
     labelled_row(ui, label, |ui| {
         ui.horizontal(|ui| {
@@ -112,12 +103,7 @@ pub fn badge_row(
 /// Coloured-glyph + value module (e.g. `X  +1.234 m` in `AXIS_X`).
 /// 70 / 30 split + trailing separator — same language as every other
 /// widget module.
-pub fn axis_readout_row(
-    ui: &mut egui::Ui,
-    glyph: &str,
-    glyph_color: egui::Color32,
-    value: &str,
-) {
+pub fn axis_readout_row(ui: &mut egui::Ui, glyph: &str, glyph_color: egui::Color32, value: &str) {
     flush_pending_separator(ui);
     dual_pane(
         ui,

@@ -57,8 +57,9 @@ pub fn pretty_progressbar_text(
     accent: egui::Color32,
 ) -> egui::Response {
     flush_pending_separator(ui);
-    let resp =
-        stacked_pane_labelled(ui, label, |ui| progressbar_control(ui, fraction, inner_text, accent));
+    let resp = stacked_pane_labelled(ui, label, |ui| {
+        progressbar_control(ui, fraction, inner_text, accent)
+    });
     widget_separator(ui);
     resp
 }
@@ -72,10 +73,7 @@ pub fn progressbar_control(
     accent: egui::Color32,
 ) -> egui::Response {
     let w = ui.available_width().max(1.0);
-    let (rect, resp) = ui.allocate_exact_size(
-        egui::vec2(w, BAR_H),
-        egui::Sense::hover(),
-    );
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(w, BAR_H), egui::Sense::hover());
 
     if ui.is_rect_visible(rect) {
         // GAME motion #13 — bar fraction is smoothed toward the

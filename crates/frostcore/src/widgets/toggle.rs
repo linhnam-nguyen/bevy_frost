@@ -13,7 +13,7 @@ use egui;
 
 use super::layout::dual_pane_labelled;
 use super::shared::{flush_pending_separator, lerp_color, widget_separator};
-use crate::style::{widget_border};
+use crate::style::widget_border;
 
 /// Overall track width.
 const W: f32 = 38.0;
@@ -47,13 +47,8 @@ pub fn toggle(
 
 /// Standalone toggle control — no label, no layout, no separator.
 /// For custom compositions where `toggle` is too opinionated.
-pub fn toggle_control(
-    ui: &mut egui::Ui,
-    on: &mut bool,
-    accent: egui::Color32,
-) -> egui::Response {
-    let (rect, mut response) =
-        ui.allocate_exact_size(egui::vec2(W, H), egui::Sense::click());
+pub fn toggle_control(ui: &mut egui::Ui, on: &mut bool, accent: egui::Color32) -> egui::Response {
+    let (rect, mut response) = ui.allocate_exact_size(egui::vec2(W, H), egui::Sense::click());
     if response.clicked() {
         *on = !*on;
         response.mark_changed();
@@ -77,7 +72,11 @@ pub fn toggle_control(
         // we always had, but uses the slightly darker body accent in
         // GAME so the lit toggle doesn't match the title banner.
         let body_acc = crate::style::body_accent(accent);
-        let track_bg = lerp_color(crate::style::track_fill(accent), body_acc, how_on * TRACK_ACCENT_HINT);
+        let track_bg = lerp_color(
+            crate::style::track_fill(accent),
+            body_acc,
+            how_on * TRACK_ACCENT_HINT,
+        );
         painter.rect(
             rect,
             track_corner,

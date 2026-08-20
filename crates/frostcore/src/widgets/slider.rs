@@ -45,10 +45,8 @@ pub fn slider_control(
     accent: egui::Color32,
 ) -> egui::Response {
     let w = ui.available_width().max(1.0);
-    let (rect, mut resp) = ui.allocate_exact_size(
-        egui::vec2(w, BAR_H),
-        egui::Sense::click_and_drag(),
-    );
+    let (rect, mut resp) =
+        ui.allocate_exact_size(egui::vec2(w, BAR_H), egui::Sense::click_and_drag());
 
     let (lo, hi) = (*range.start(), *range.end());
     let denom = (hi - lo).max(f64::EPSILON);

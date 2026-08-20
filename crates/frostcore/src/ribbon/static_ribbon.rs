@@ -7,9 +7,7 @@
 use egui;
 
 use super::kinds::{Bar, Side};
-use super::paint::{
-    ribbon_button_area, EDGE_GAP, SIDE_BTN_GAP, SIDE_BTN_SIZE,
-};
+use super::paint::{EDGE_GAP, SIDE_BTN_GAP, SIDE_BTN_SIZE, ribbon_button_area};
 
 // ─── SideRibbon ─────────────────────────────────────────────────────
 
@@ -53,7 +51,9 @@ impl SideRibbon {
                 egui::vec2(-EDGE_GAP, EDGE_GAP + slot_y),
             ),
         };
-        ribbon_button_area(id, ctx, anchor, offset, glyph, tooltip, is_active, accent, on_click);
+        ribbon_button_area(
+            id, ctx, anchor, offset, glyph, tooltip, is_active, accent, on_click,
+        );
     }
 }
 
@@ -90,15 +90,11 @@ impl BarRibbon {
         let row_w = n * SIDE_BTN_SIZE + (n - 1.0).max(0.0) * SIDE_BTN_GAP;
         let offset_x = -(row_w - SIDE_BTN_SIZE) * 0.5 + slot as f32 * step;
         let (anchor, offset) = match self.bar {
-            Bar::Top => (
-                egui::Align2::CENTER_TOP,
-                egui::vec2(offset_x, EDGE_GAP),
-            ),
-            Bar::Bottom => (
-                egui::Align2::CENTER_BOTTOM,
-                egui::vec2(offset_x, -EDGE_GAP),
-            ),
+            Bar::Top => (egui::Align2::CENTER_TOP, egui::vec2(offset_x, EDGE_GAP)),
+            Bar::Bottom => (egui::Align2::CENTER_BOTTOM, egui::vec2(offset_x, -EDGE_GAP)),
         };
-        ribbon_button_area(id, ctx, anchor, offset, glyph, tooltip, is_active, accent, on_click);
+        ribbon_button_area(
+            id, ctx, anchor, offset, glyph, tooltip, is_active, accent, on_click,
+        );
     }
 }

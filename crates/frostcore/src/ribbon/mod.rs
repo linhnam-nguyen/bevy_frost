@@ -26,11 +26,11 @@ pub mod static_ribbon;
 
 pub use active::SideActive;
 pub use assembly::{
-    draw_assembly, find_item, find_ribbon, floating_window_for_item, panel_anchor,
-    panel_anchor_for_item, RibbonClick, RibbonCluster, RibbonDef, RibbonDrag, RibbonEdge,
-    RibbonGlyph, RibbonItem, RibbonMode, RibbonOpen, RibbonPlacement, RibbonRole, RibbonWidth,
+    RibbonClick, RibbonCluster, RibbonDef, RibbonDrag, RibbonEdge, RibbonGlyph, RibbonItem,
+    RibbonMode, RibbonOpen, RibbonPlacement, RibbonRole, RibbonWidth, draw_assembly, find_item,
+    find_ribbon, floating_window_for_item, panel_anchor, panel_anchor_for_item,
 };
-pub use declare::{draw_ribbon_buttons, RibbonButton};
+pub use declare::{RibbonButton, draw_ribbon_buttons};
 pub use ghost::paint_drop_ghost;
 pub use kinds::{Bar, RibbonConstraint, RibbonKind, Side};
 pub use layout::RibbonLayout;

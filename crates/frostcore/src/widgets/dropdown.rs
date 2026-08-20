@@ -76,10 +76,8 @@ pub fn dropdown_control(
     // trigger lines up with the DragValue / slider widths when this
     // lives in a `dual_pane` right cell.
     let max_w = ui.available_width().max(60.0).min(200.0);
-    let (rect, mut resp) = ui.allocate_exact_size(
-        egui::vec2(max_w, TRIGGER_H),
-        egui::Sense::click(),
-    );
+    let (rect, mut resp) =
+        ui.allocate_exact_size(egui::vec2(max_w, TRIGGER_H), egui::Sense::click());
     let resp_hover = resp.clone().on_hover_cursor(egui::CursorIcon::PointingHand);
 
     // Paint trigger background: accent-tinted glass fill, hover
@@ -134,10 +132,7 @@ pub fn dropdown_control(
         let galley = {
             let mut job = egui::text::LayoutJob::single_section(
                 display.to_string(),
-                egui::TextFormat::simple(
-                    egui::FontId::proportional(12.0),
-                    trigger_text_col,
-                ),
+                egui::TextFormat::simple(egui::FontId::proportional(12.0), trigger_text_col),
             );
             job.wrap.max_width = text_rect.width().max(0.0);
             job.wrap.max_rows = 1;
@@ -146,7 +141,10 @@ pub fn dropdown_control(
             ui.painter().layout_job(job)
         };
         ui.painter().galley(
-            egui::pos2(text_rect.min.x, text_rect.center().y - galley.size().y * 0.5),
+            egui::pos2(
+                text_rect.min.x,
+                text_rect.center().y - galley.size().y * 0.5,
+            ),
             galley,
             trigger_text_col,
         );
@@ -187,9 +185,18 @@ pub fn dropdown_control(
         .width(rect.width())
         .frame(
             egui::Frame::new()
-                .fill(glass_fill(crate::style::popup_fill(accent), accent, glass_alpha_card()))
-                .stroke(egui::Stroke::new(crate::style::theme().border_width, widget_border(accent)))
-                .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_widget))
+                .fill(glass_fill(
+                    crate::style::popup_fill(accent),
+                    accent,
+                    glass_alpha_card(),
+                ))
+                .stroke(egui::Stroke::new(
+                    crate::style::theme().border_width,
+                    widget_border(accent),
+                ))
+                .corner_radius(egui::CornerRadius::same(
+                    crate::style::theme().radius_widget,
+                ))
                 .inner_margin(egui::Margin::same(2)),
         );
 
@@ -211,8 +218,11 @@ pub fn dropdown_control(
                     None
                 };
                 if let Some(c) = bg {
-                    ui.painter()
-                        .rect_filled(row_rect, egui::CornerRadius::same(crate::style::theme().radius_compact), c);
+                    ui.painter().rect_filled(
+                        row_rect,
+                        egui::CornerRadius::same(crate::style::theme().radius_compact),
+                        c,
+                    );
                 }
                 ui.painter().text(
                     egui::pos2(row_rect.min.x + PAD_X, row_rect.center().y),
