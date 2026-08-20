@@ -14,5 +14,5 @@
 pub use frostcore::prelude::*;
 
 pub use crate::{
-    gizmo_material::GizmoMaterial, FrostPlugin, RibbonGhostSet, RibbonPlugin, ThemePlugin,
+    FrostPlugin, RibbonGhostSet, RibbonPlugin, ThemePlugin, gizmo_material::GizmoMaterial,
 };

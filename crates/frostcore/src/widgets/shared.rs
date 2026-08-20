@@ -259,12 +259,8 @@ fn paint_hairline(ui: &mut egui::Ui) {
     // border, divider, and separator in the kit uses; each just
     // applies its own alpha on top.
     let base = crate::style::outline_base();
-    let color = egui::Color32::from_rgba_unmultiplied(
-        base.r(),
-        base.g(),
-        base.b(),
-        th.row_separator_alpha,
-    );
+    let color =
+        egui::Color32::from_rgba_unmultiplied(base.r(), base.g(), base.b(), th.row_separator_alpha);
     let stroke = egui::Stroke::new(1.0, color);
     if let Some((on, off)) = th.row_separator_dash {
         crate::style::paint_dashed_line(
@@ -323,11 +319,7 @@ pub(super) fn smoothed_fraction(
 /// in egui ctx data keyed by `resp_id`. Calls `request_repaint`
 /// while any digit is still tumbling so the random-cycle reads as
 /// motion, not a single-frame flash.
-pub(super) fn tumble_text(
-    ctx: &egui::Context,
-    resp_id: egui::Id,
-    current: &str,
-) -> String {
+pub(super) fn tumble_text(ctx: &egui::Context, resp_id: egui::Id, current: &str) -> String {
     if !crate::style::theme().animations_enabled {
         return current.to_string();
     }
@@ -452,12 +444,8 @@ pub(super) fn paint_click_pulse(
             let progress = elapsed / pulse_dur;
             let inflate = egui::lerp(2.0..=8.0, progress);
             let alpha = ((1.0 - progress) * 0.6 * 255.0).round().clamp(0.0, 255.0) as u8;
-            let pulse = egui::Color32::from_rgba_unmultiplied(
-                accent.r(),
-                accent.g(),
-                accent.b(),
-                alpha,
-            );
+            let pulse =
+                egui::Color32::from_rgba_unmultiplied(accent.r(), accent.g(), accent.b(), alpha);
             painter.rect_stroke(
                 rect.expand(inflate),
                 radius,
@@ -521,10 +509,8 @@ pub(super) fn paint_value_bar(
     let center = rect.center();
 
     if fraction < 1.0 {
-        let track_sub = egui::Rect::from_min_max(
-            egui::pos2(rect.min.x + fill_w, rect.min.y),
-            rect.max,
-        );
+        let track_sub =
+            egui::Rect::from_min_max(egui::pos2(rect.min.x + fill_w, rect.min.y), rect.max);
         ui.painter_at(track_sub).text(
             center,
             egui::Align2::CENTER_CENTER,

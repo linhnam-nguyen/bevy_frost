@@ -39,7 +39,9 @@ pub fn keybinding_row(ui: &mut egui::Ui, keys: &str, action: &str) {
         let frame = egui::Frame::new()
             .fill(crate::style::track_fill(accent))
             .inner_margin(egui::Margin::symmetric(5, 1))
-            .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_widget));
+            .corner_radius(egui::CornerRadius::same(
+                crate::style::theme().radius_widget,
+            ));
         frame.show(ui, |ui| ui.label(chip));
         ui.add_space(space::TIGHT);
         ui.add(

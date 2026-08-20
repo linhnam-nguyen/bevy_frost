@@ -17,7 +17,7 @@ use egui;
 
 use super::layout::dual_pane_labelled;
 use super::shared::{flush_pending_separator, widget_separator};
-use crate::style::{widget_border};
+use crate::style::widget_border;
 
 /// Swatch button size — matches the DragValue input width
 /// ([`super::drag::INPUT_WIDTH`] = 72 px) and the shared interact
@@ -38,9 +38,7 @@ pub fn color_rgb(
     let mut open: bool = ui.ctx().data(|d| d.get_temp::<bool>(id).unwrap_or(false));
 
     let preview = egui::Color32::from_rgb(to_u8(rgb[0]), to_u8(rgb[1]), to_u8(rgb[2]));
-    let mut row_resp = dual_pane_labelled(ui, label, |ui| {
-        swatch_button(ui, preview, open, accent)
-    });
+    let mut row_resp = dual_pane_labelled(ui, label, |ui| swatch_button(ui, preview, open, accent));
 
     if row_resp.clicked() {
         open = !open;
@@ -105,9 +103,7 @@ pub fn color_rgba(
         to_u8(rgba[2]),
         to_u8(rgba[3]),
     );
-    let mut row_resp = dual_pane_labelled(ui, label, |ui| {
-        swatch_button(ui, preview, open, accent)
-    });
+    let mut row_resp = dual_pane_labelled(ui, label, |ui| swatch_button(ui, preview, open, accent));
 
     if row_resp.clicked() {
         open = !open;
@@ -193,10 +189,7 @@ fn swatch_button(
     open: bool,
     accent: egui::Color32,
 ) -> egui::Response {
-    let (rect, resp) = ui.allocate_exact_size(
-        egui::vec2(SWATCH_W, SWATCH_H),
-        egui::Sense::click(),
-    );
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(SWATCH_W, SWATCH_H), egui::Sense::click());
     if ui.is_rect_visible(rect) {
         let border = if open || resp.hovered() {
             accent

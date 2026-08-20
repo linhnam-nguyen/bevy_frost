@@ -24,10 +24,10 @@
 // down on Dark, hierarchy now comes from the surface tier alone,
 // which needs the colour delta to do the work.
 pub const BG_0_WINDOW: egui::Color32 = egui::Color32::from_rgb(0x06, 0x08, 0x0E);
-pub const BG_1_PANEL:  egui::Color32 = egui::Color32::from_rgb(0x14, 0x16, 0x1D);
+pub const BG_1_PANEL: egui::Color32 = egui::Color32::from_rgb(0x14, 0x16, 0x1D);
 pub const BG_2_RAISED: egui::Color32 = egui::Color32::from_rgb(0x2C, 0x30, 0x3D);
-pub const BG_3_HOVER:  egui::Color32 = egui::Color32::from_rgb(0x40, 0x46, 0x55);
-pub const BG_4_INPUT:  egui::Color32 = egui::Color32::from_rgb(0x06, 0x08, 0x0C);
+pub const BG_3_HOVER: egui::Color32 = egui::Color32::from_rgb(0x40, 0x46, 0x55);
+pub const BG_4_INPUT: egui::Color32 = egui::Color32::from_rgb(0x06, 0x08, 0x0C);
 
 // ─── Glass opacity (slider-driven) ──────────────────────────────────
 //
@@ -55,7 +55,9 @@ static GLASS_OPACITY: AtomicU8 = AtomicU8::new(100);
 pub struct GlassOpacity(pub u8);
 
 impl Default for GlassOpacity {
-    fn default() -> Self { Self(100) }
+    fn default() -> Self {
+        Self(100)
+    }
 }
 
 /// Push a new opacity value into the shared atomic. Call every
@@ -115,7 +117,7 @@ pub fn glass_alpha_group() -> u8 {
 /// `theme().glass_accent_tint` is the active value; this constant
 /// matches the PRO profile's value so older code paths keep working
 /// when the theme is PRO.
-pub const GLASS_ACCENT_TINT:  f32 = 0.03;
+pub const GLASS_ACCENT_TINT: f32 = 0.03;
 
 /// Produce a glass-style fill: base RGB lightly tinted toward
 /// `accent`, with the given alpha. Use with any `egui::Frame::fill`.
@@ -135,7 +137,7 @@ pub fn glass_fill(base: egui::Color32, accent: egui::Color32, alpha: u8) -> egui
 }
 
 pub const BORDER_SUBTLE: egui::Color32 = egui::Color32::from_rgb(0x0E, 0x0E, 0x10);
-pub const BORDER_INNER:  egui::Color32 = egui::Color32::from_rgb(0x3A, 0x3A, 0x42);
+pub const BORDER_INNER: egui::Color32 = egui::Color32::from_rgb(0x3A, 0x3A, 0x42);
 
 /// Single shared base colour for **every** outline + separator in the
 /// kit (widget borders, row hairlines, dividers, palette rules). The
@@ -198,22 +200,22 @@ pub fn widget_border(accent: egui::Color32) -> egui::Color32 {
 // `#4A4D54` at luma 0.31 lifts the contrast without shouting.
 
 /// Primary body text for **Dark variants** (paint on dark panels).
-pub const TEXT_PRIMARY:   egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE6, 0xE8);
+pub const TEXT_PRIMARY: egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE6, 0xE8);
 /// Secondary / dim body text for Dark variants.
 pub const TEXT_SECONDARY: egui::Color32 = egui::Color32::from_rgb(0x9A, 0x9A, 0xA2);
 /// Disabled-state text for Dark variants.
-pub const TEXT_DISABLED:  egui::Color32 = egui::Color32::from_rgb(0x5A, 0x5A, 0x62);
+pub const TEXT_DISABLED: egui::Color32 = egui::Color32::from_rgb(0x5A, 0x5A, 0x62);
 
 /// Primary body text for **Light variants** (paint on light panels).
 /// Slightly darker than Primer's `#1F2328` so it still reads as
 /// "ink-on-paper" rather than a soft grey.
-pub const TEXT_PRIMARY_LIGHT:   egui::Color32 = egui::Color32::from_rgb(0x18, 0x18, 0x1C);
+pub const TEXT_PRIMARY_LIGHT: egui::Color32 = egui::Color32::from_rgb(0x18, 0x18, 0x1C);
 /// Secondary / dim body text for Light variants. Bumped from the
 /// originally-shipping `#6B7078` to give body labels and captions
 /// real contrast on white panels.
 pub const TEXT_SECONDARY_LIGHT: egui::Color32 = egui::Color32::from_rgb(0x4A, 0x4D, 0x54);
 /// Disabled-state text for Light variants.
-pub const TEXT_DISABLED_LIGHT:  egui::Color32 = egui::Color32::from_rgb(0x8A, 0x8E, 0x96);
+pub const TEXT_DISABLED_LIGHT: egui::Color32 = egui::Color32::from_rgb(0x8A, 0x8E, 0x96);
 
 // ─── Accent (selection / focus) — violet / purple ──────────────────
 //
@@ -222,13 +224,13 @@ pub const TEXT_DISABLED_LIGHT:  egui::Color32 = egui::Color32::from_rgb(0x8A, 0x
 // panels (Δ ≈ 0.55 vs `#FFFFFF`) and bright enough to pop on dark
 // panels (Δ ≈ 0.30 vs `#0E0E10`). The previous default `#A78BFA`
 // (luma 0.60) was a pastel that disappeared on white panels.
-pub const ACCENT:         egui::Color32 = egui::Color32::from_rgb(0x7C, 0x5C, 0xFF);
-pub const ACCENT_HOVER:   egui::Color32 = egui::Color32::from_rgb(0x9D, 0x84, 0xFF);
+pub const ACCENT: egui::Color32 = egui::Color32::from_rgb(0x7C, 0x5C, 0xFF);
+pub const ACCENT_HOVER: egui::Color32 = egui::Color32::from_rgb(0x9D, 0x84, 0xFF);
 pub const ACCENT_PRESSED: egui::Color32 = egui::Color32::from_rgb(0x62, 0x42, 0xE6);
 /// Subtle purple-tinted surface for the active side button and the
 /// selected outliner row. 18 % of `ACCENT` over `BG_2_RAISED`.
-pub const ACCENT_TINT:    egui::Color32 = egui::Color32::from_rgb(0x42, 0x3A, 0x5A);
-pub const SELECTION_ROW:  egui::Color32 = egui::Color32::from_rgb(0x4A, 0x3C, 0x72);
+pub const ACCENT_TINT: egui::Color32 = egui::Color32::from_rgb(0x42, 0x3A, 0x5A);
+pub const SELECTION_ROW: egui::Color32 = egui::Color32::from_rgb(0x4A, 0x3C, 0x72);
 
 // ─── Axes (vivid: gizmos + inspector labels) ────────────────────────
 pub const AXIS_X: egui::Color32 = egui::Color32::from_rgb(0xE0, 0x43, 0x3B);
@@ -238,7 +240,7 @@ pub const AXIS_Z: egui::Color32 = egui::Color32::from_rgb(0x2E, 0x83, 0xE6);
 // ─── Status ─────────────────────────────────────────────────────────
 pub const SUCCESS: egui::Color32 = egui::Color32::from_rgb(0x34, 0xC7, 0x59);
 pub const WARNING: egui::Color32 = egui::Color32::from_rgb(0xF5, 0xA5, 0x24);
-pub const DANGER:  egui::Color32 = egui::Color32::from_rgb(0xEF, 0x44, 0x44);
+pub const DANGER: egui::Color32 = egui::Color32::from_rgb(0xEF, 0x44, 0x44);
 
 /// Plain-data accent colour. With the `bevy` crate feature
 /// enabled, this derives `Resource` so it can be used directly as
@@ -251,7 +253,9 @@ pub struct AccentColor(pub egui::Color32);
 pub const ACCENT_NEUTRAL: egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE6, 0xE8);
 
 impl Default for AccentColor {
-    fn default() -> Self { Self(ACCENT_NEUTRAL) }
+    fn default() -> Self {
+        Self(ACCENT_NEUTRAL)
+    }
 }
 
 // ─── Embedded UI font ───────────────────────────────────────────────
@@ -272,15 +276,15 @@ impl Default for AccentColor {
 // epaint, so we give up per-text weight selection and use size +
 // colour + `.strong()` for hierarchy instead.
 
-const IOSEVKA_THIN_TTF:       &[u8] = include_bytes!("fonts/iosevka-thin.ttf");
+const IOSEVKA_THIN_TTF: &[u8] = include_bytes!("fonts/iosevka-thin.ttf");
 const IOSEVKA_EXTRALIGHT_TTF: &[u8] = include_bytes!("fonts/iosevka-extralight.ttf");
-const IOSEVKA_LIGHT_TTF:      &[u8] = include_bytes!("fonts/iosevka-light.ttf");
-const IOSEVKA_REGULAR_TTF:    &[u8] = include_bytes!("fonts/iosevka-regular.ttf");
-const IOSEVKA_MEDIUM_TTF:     &[u8] = include_bytes!("fonts/iosevka-medium.ttf");
-const IOSEVKA_SEMIBOLD_TTF:   &[u8] = include_bytes!("fonts/iosevka-semibold.ttf");
-const IOSEVKA_BOLD_TTF:       &[u8] = include_bytes!("fonts/iosevka-bold.ttf");
-const IOSEVKA_EXTRABOLD_TTF:  &[u8] = include_bytes!("fonts/iosevka-extrabold.ttf");
-const IOSEVKA_HEAVY_TTF:      &[u8] = include_bytes!("fonts/iosevka-heavy.ttf");
+const IOSEVKA_LIGHT_TTF: &[u8] = include_bytes!("fonts/iosevka-light.ttf");
+const IOSEVKA_REGULAR_TTF: &[u8] = include_bytes!("fonts/iosevka-regular.ttf");
+const IOSEVKA_MEDIUM_TTF: &[u8] = include_bytes!("fonts/iosevka-medium.ttf");
+const IOSEVKA_SEMIBOLD_TTF: &[u8] = include_bytes!("fonts/iosevka-semibold.ttf");
+const IOSEVKA_BOLD_TTF: &[u8] = include_bytes!("fonts/iosevka-bold.ttf");
+const IOSEVKA_EXTRABOLD_TTF: &[u8] = include_bytes!("fonts/iosevka-extrabold.ttf");
+const IOSEVKA_HEAVY_TTF: &[u8] = include_bytes!("fonts/iosevka-heavy.ttf");
 
 /// Selected Iosevka weight for the body font. Nine weights, ordered
 /// thinnest → heaviest exactly as upstream ships them
@@ -305,15 +309,15 @@ pub enum FontWeight {
 impl FontWeight {
     fn as_u8(self) -> u8 {
         match self {
-            FontWeight::Thin       => 0,
+            FontWeight::Thin => 0,
             FontWeight::ExtraLight => 1,
-            FontWeight::Light      => 2,
-            FontWeight::Regular    => 3,
-            FontWeight::Medium     => 4,
-            FontWeight::SemiBold   => 5,
-            FontWeight::Bold       => 6,
-            FontWeight::ExtraBold  => 7,
-            FontWeight::Heavy      => 8,
+            FontWeight::Light => 2,
+            FontWeight::Regular => 3,
+            FontWeight::Medium => 4,
+            FontWeight::SemiBold => 5,
+            FontWeight::Bold => 6,
+            FontWeight::ExtraBold => 7,
+            FontWeight::Heavy => 8,
         }
     }
 
@@ -333,29 +337,29 @@ impl FontWeight {
 
     fn ttf(self) -> &'static [u8] {
         match self {
-            FontWeight::Thin       => IOSEVKA_THIN_TTF,
+            FontWeight::Thin => IOSEVKA_THIN_TTF,
             FontWeight::ExtraLight => IOSEVKA_EXTRALIGHT_TTF,
-            FontWeight::Light      => IOSEVKA_LIGHT_TTF,
-            FontWeight::Regular    => IOSEVKA_REGULAR_TTF,
-            FontWeight::Medium     => IOSEVKA_MEDIUM_TTF,
-            FontWeight::SemiBold   => IOSEVKA_SEMIBOLD_TTF,
-            FontWeight::Bold       => IOSEVKA_BOLD_TTF,
-            FontWeight::ExtraBold  => IOSEVKA_EXTRABOLD_TTF,
-            FontWeight::Heavy      => IOSEVKA_HEAVY_TTF,
+            FontWeight::Light => IOSEVKA_LIGHT_TTF,
+            FontWeight::Regular => IOSEVKA_REGULAR_TTF,
+            FontWeight::Medium => IOSEVKA_MEDIUM_TTF,
+            FontWeight::SemiBold => IOSEVKA_SEMIBOLD_TTF,
+            FontWeight::Bold => IOSEVKA_BOLD_TTF,
+            FontWeight::ExtraBold => IOSEVKA_EXTRABOLD_TTF,
+            FontWeight::Heavy => IOSEVKA_HEAVY_TTF,
         }
     }
 
     fn name(self) -> &'static str {
         match self {
-            FontWeight::Thin       => "iosevka-thin",
+            FontWeight::Thin => "iosevka-thin",
             FontWeight::ExtraLight => "iosevka-extralight",
-            FontWeight::Light      => "iosevka-light",
-            FontWeight::Regular    => "iosevka-regular",
-            FontWeight::Medium     => "iosevka-medium",
-            FontWeight::SemiBold   => "iosevka-semibold",
-            FontWeight::Bold       => "iosevka-bold",
-            FontWeight::ExtraBold  => "iosevka-extrabold",
-            FontWeight::Heavy      => "iosevka-heavy",
+            FontWeight::Light => "iosevka-light",
+            FontWeight::Regular => "iosevka-regular",
+            FontWeight::Medium => "iosevka-medium",
+            FontWeight::SemiBold => "iosevka-semibold",
+            FontWeight::Bold => "iosevka-bold",
+            FontWeight::ExtraBold => "iosevka-extrabold",
+            FontWeight::Heavy => "iosevka-heavy",
         }
     }
 }
@@ -383,7 +387,11 @@ pub fn set_font_weight(w: FontWeight) {
 /// `apply_theme` call.
 pub fn font_weight() -> FontWeight {
     let v = ACTIVE_FONT_WEIGHT.load(Ordering::Relaxed);
-    if v == u8::MAX { FontWeight::default() } else { FontWeight::from_u8(v) }
+    if v == u8::MAX {
+        FontWeight::default()
+    } else {
+        FontWeight::from_u8(v)
+    }
 }
 
 /// Replace the active title-font weight (pane title + section
@@ -396,7 +404,11 @@ pub fn set_title_weight(w: FontWeight) {
 /// [`FontWeight::Heavy`].
 pub fn title_weight() -> FontWeight {
     let v = ACTIVE_TITLE_WEIGHT.load(Ordering::Relaxed);
-    if v == u8::MAX { FontWeight::Heavy } else { FontWeight::from_u8(v) }
+    if v == u8::MAX {
+        FontWeight::Heavy
+    } else {
+        FontWeight::from_u8(v)
+    }
 }
 
 /// Named font family the title-paint sites (`floating::pane_title`,
@@ -412,6 +424,9 @@ pub const TITLE_FAMILY_NAME: &str = "frost-title";
 /// to `Proportional` — looking up an unbound `FontFamily::Name` is
 /// a hard panic in epaint.
 pub static TITLE_FONT_READY: core::sync::atomic::AtomicBool =
+    core::sync::atomic::AtomicBool::new(false);
+
+static FONT_INSTALL_PENDING: core::sync::atomic::AtomicBool =
     core::sync::atomic::AtomicBool::new(false);
 
 /// Resolve the [`egui::FontFamily`] the title sites should use this
@@ -474,9 +489,8 @@ fn install_fonts(ctx: &egui::Context, body: FontWeight, title: FontWeight) {
     ctx.set_fonts(fonts);
     // Set the ready flags AFTER `ctx.set_fonts` so any concurrent
     // paint sees the flag only once egui has the family bound.
-    crate::icons::ICONFLOW_FONTS_READY
-        .store(true, std::sync::atomic::Ordering::Release);
-    TITLE_FONT_READY.store(true, std::sync::atomic::Ordering::Release);
+    FONT_INSTALL_PENDING.store(true, Ordering::Release);
+    ctx.request_repaint();
 }
 
 /// Apply the frost theme to the given egui context. Pure egui —
@@ -486,6 +500,10 @@ fn install_fonts(ctx: &egui::Context, body: FontWeight, title: FontWeight) {
 /// static cache so re-calling with the same `(accent, opacity)`
 /// skips the `ctx.set_style` / `ctx.set_fonts` work.
 pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpacity) {
+    if FONT_INSTALL_PENDING.swap(false, Ordering::AcqRel) {
+        crate::icons::ICONFLOW_FONTS_READY.store(true, Ordering::Release);
+        TITLE_FONT_READY.store(true, Ordering::Release);
+    }
     use core::sync::atomic::{AtomicU32, AtomicUsize};
 
     // Packed (r, g, b, a) cache. `u32::MAX` is used as the
@@ -499,7 +517,7 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // `apply_theme` call always installs fonts, and any later
     // `set_font_weight` / `set_title_weight` change is detected by
     // comparing these against the live atomics.
-    static LAST_BODY_WEIGHT:  AtomicU8 = AtomicU8::new(u8::MAX);
+    static LAST_BODY_WEIGHT: AtomicU8 = AtomicU8::new(u8::MAX);
     static LAST_TITLE_WEIGHT: AtomicU8 = AtomicU8::new(u8::MAX);
 
     let th = theme();
@@ -509,9 +527,9 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // Conversion goes through HSL so only lightness changes — the
     // hue and saturation the user picked stay intact.
     let accent_col = adapt_accent_to_mode(accent.0, th.is_light);
-    let body_w  = font_weight();
+    let body_w = font_weight();
     let title_w = title_weight();
-    let body_u8  = body_w.as_u8();
+    let body_u8 = body_w.as_u8();
     let title_u8 = title_w.as_u8();
     if LAST_BODY_WEIGHT.load(Ordering::Relaxed) != body_u8
         || LAST_TITLE_WEIGHT.load(Ordering::Relaxed) != title_u8
@@ -553,7 +571,7 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // resolve the panel/section ColorMode so the GAME profile's
     // accent-derived panel actually flows into Visuals.panel_fill.
     let glass_panel = glass_fill(pane_fill(accent_col), accent_col, glass_alpha_window());
-    let glass_card  = glass_fill(section_fill(accent_col), accent_col, glass_alpha_card());
+    let glass_card = glass_fill(section_fill(accent_col), accent_col, glass_alpha_card());
     let glass_hover = glass_fill(th.bg_hover, accent_col, glass_alpha_card());
 
     let unified_border = widget_border(accent_col);
@@ -568,20 +586,20 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     } else {
         egui::Visuals::dark()
     };
-    visuals.panel_fill          = glass_panel;
-    visuals.window_fill         = glass_panel;
-    visuals.window_stroke       = egui::Stroke::new(stroke_w, unified_border);
+    visuals.panel_fill = glass_panel;
+    visuals.window_fill = glass_panel;
+    visuals.window_stroke = egui::Stroke::new(stroke_w, unified_border);
     // `extreme_bg_color` is the egui visual every native input
     // (DragValue, TextEdit, ScrollArea track, …) pulls from. Route
     // it through `track_fill` so PRO keeps the dark sunken look and
     // GAME blends into the accent panel.
-    visuals.extreme_bg_color    = track_fill(accent_col);
-    visuals.faint_bg_color      = glass_card;
-    visuals.code_bg_color       = glass_card;
+    visuals.extreme_bg_color = track_fill(accent_col);
+    visuals.faint_bg_color = glass_card;
+    visuals.code_bg_color = glass_card;
     visuals.override_text_color = Some(th.text_primary);
-    visuals.selection.bg_fill   = tinted_surface(accent_col);
-    visuals.selection.stroke    = egui::Stroke::new(stroke_w.max(1.0), accent_col);
-    visuals.hyperlink_color     = accent_col;
+    visuals.selection.bg_fill = tinted_surface(accent_col);
+    visuals.selection.stroke = egui::Stroke::new(stroke_w.max(1.0), accent_col);
+    visuals.hyperlink_color = accent_col;
 
     let r = egui::CornerRadius::same(th.radius_widget);
     let widget = |bg: egui::Color32, fg_stroke: egui::Color32, bg_stroke: egui::Color32| {
@@ -605,10 +623,10 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     let input_bg = track_fill(accent_col);
     let glass_input = glass_fill(input_bg, accent_col, glass_alpha_card());
     visuals.widgets.noninteractive = widget(glass_panel, th.text_secondary, unified_border);
-    visuals.widgets.inactive       = widget(glass_input, th.text_primary,   unified_border);
-    visuals.widgets.hovered        = widget(glass_hover, th.text_primary,   th.border_inner);
-    visuals.widgets.active         = widget(accent_col,  th.text_primary,   accent_col);
-    visuals.widgets.open           = widget(glass_hover, th.text_primary,   th.border_inner);
+    visuals.widgets.inactive = widget(glass_input, th.text_primary, unified_border);
+    visuals.widgets.hovered = widget(glass_hover, th.text_primary, th.border_inner);
+    visuals.widgets.active = widget(accent_col, th.text_primary, accent_col);
+    visuals.widgets.open = widget(glass_hover, th.text_primary, th.border_inner);
 
     let active_theme = ctx.theme();
     let mut style = (*ctx.style_of(active_theme)).clone();
@@ -617,18 +635,18 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // Slightly roomier controls — interacts at 20 px (was 18) and
     // buttons get 8×4 padding (was 6×2) so rows don't feel cramped
     // against each other.
-    style.spacing.item_spacing      = egui::vec2(6.0, 3.0);
-    style.spacing.button_padding    = egui::vec2(8.0, 4.0);
-    style.spacing.indent            = 14.0;
-    style.spacing.window_margin     = egui::Margin::ZERO;
-    style.spacing.interact_size.y   = 20.0;
+    style.spacing.item_spacing = egui::vec2(6.0, 3.0);
+    style.spacing.button_padding = egui::vec2(8.0, 4.0);
+    style.spacing.indent = 14.0;
+    style.spacing.window_margin = egui::Margin::ZERO;
+    style.spacing.interact_size.y = 20.0;
     // Tight slider track. Combined with no inline `.text(...)` label
     // and no `.show_value()` suffix, this leaves enough right-cell
     // space for the slider PLUS the current value without pushing
     // the section card wider than its pinned inner width.
-    style.spacing.slider_width      = 90.0;
-    style.spacing.icon_width        = 14.0;
-    style.spacing.icon_spacing      = 6.0;
+    style.spacing.slider_width = 90.0;
+    style.spacing.icon_width = 14.0;
+    style.spacing.icon_spacing = 6.0;
 
     // Scrollbar — always a thin line. The bar barely thickens on
     // hover (2 → 3 px); the visible cue is the handle's opacity
@@ -654,11 +672,11 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
         bar_inner_margin: 2.0,
         bar_outer_margin: 0.0,
         foreground_color: true,
-        dormant_background_opacity:  0.0,
-        active_background_opacity:   0.0,
+        dormant_background_opacity: 0.0,
+        active_background_opacity: 0.0,
         interact_background_opacity: 0.0,
-        dormant_handle_opacity:  0.55,
-        active_handle_opacity:   0.85,
+        dormant_handle_opacity: 0.55,
+        active_handle_opacity: 0.85,
         interact_handle_opacity: 1.00,
         fade: Default::default(),
     };
@@ -667,21 +685,32 @@ pub fn apply_theme(ctx: &egui::Context, accent: AccentColor, opacity: GlassOpaci
     // `fg_stroke` is also used for fine foreground elements
     // (checkmarks, focus rings) — re-tinting them to accent reads as
     // an improvement, not a regression.
-    let accent_dim = egui::Color32::from_rgba_unmultiplied(
-        accent_col.r(),
-        accent_col.g(),
-        accent_col.b(),
-        160,
-    );
+    let accent_dim =
+        egui::Color32::from_rgba_unmultiplied(accent_col.r(), accent_col.g(), accent_col.b(), 160);
     style.visuals.widgets.inactive.fg_stroke = egui::Stroke::new(1.0, accent_dim);
     style.visuals.widgets.hovered.fg_stroke = egui::Stroke::new(1.0, accent_hover());
     style.visuals.widgets.active.fg_stroke = egui::Stroke::new(1.0, accent_pressed());
     style.text_styles = [
-        (egui::TextStyle::Heading,   egui::FontId::new(16.0, egui::FontFamily::Proportional)),
-        (egui::TextStyle::Body,      egui::FontId::new(13.0, egui::FontFamily::Proportional)),
-        (egui::TextStyle::Monospace, egui::FontId::new(13.0, egui::FontFamily::Monospace)),
-        (egui::TextStyle::Button,    egui::FontId::new(13.0, egui::FontFamily::Proportional)),
-        (egui::TextStyle::Small,     egui::FontId::new(12.0, egui::FontFamily::Proportional)),
+        (
+            egui::TextStyle::Heading,
+            egui::FontId::new(16.0, egui::FontFamily::Proportional),
+        ),
+        (
+            egui::TextStyle::Body,
+            egui::FontId::new(13.0, egui::FontFamily::Proportional),
+        ),
+        (
+            egui::TextStyle::Monospace,
+            egui::FontId::new(13.0, egui::FontFamily::Monospace),
+        ),
+        (
+            egui::TextStyle::Button,
+            egui::FontId::new(13.0, egui::FontFamily::Proportional),
+        ),
+        (
+            egui::TextStyle::Small,
+            egui::FontId::new(12.0, egui::FontFamily::Proportional),
+        ),
     ]
     .into();
 
@@ -783,10 +812,7 @@ pub fn high_contrast_accent(accent: egui::Color32) -> egui::Color32 {
     static CACHE: std::sync::OnceLock<std::sync::RwLock<Option<((u32, bool), u32)>>> =
         std::sync::OnceLock::new();
     fn pack(c: egui::Color32) -> u32 {
-        ((c.r() as u32) << 24)
-            | ((c.g() as u32) << 16)
-            | ((c.b() as u32) << 8)
-            | (c.a() as u32)
+        ((c.r() as u32) << 24) | ((c.g() as u32) << 16) | ((c.b() as u32) << 8) | (c.a() as u32)
     }
     fn unpack(p: u32) -> egui::Color32 {
         egui::Color32::from_rgba_premultiplied(
@@ -818,7 +844,9 @@ pub fn high_contrast_accent(accent: egui::Color32) -> egui::Color32 {
     out
 }
 
-pub fn fg_dim() -> egui::Color32 { TEXT_SECONDARY }
+pub fn fg_dim() -> egui::Color32 {
+    TEXT_SECONDARY
+}
 
 /// Tracks how many "appearance sessions" an `id` has had — the
 /// counter increments every time the id is missing from a frame
@@ -868,12 +896,7 @@ const SCRAMBLE_CHARS: &[char] = &[
 ///
 /// Calls `request_repaint` while any character is still scrambling
 /// (or while gated, so the random glyphs keep cycling).
-pub fn scramble_text(
-    ctx: &egui::Context,
-    id: egui::Id,
-    current: &str,
-    active: bool,
-) -> String {
+pub fn scramble_text(ctx: &egui::Context, id: egui::Id, current: &str, active: bool) -> String {
     /// Staggered delay between adjacent characters' lock times.
     const STAGGER: f64 = 0.07;
     /// Minimum scramble duration for the leftmost character.
@@ -907,9 +930,7 @@ pub fn scramble_text(
     let key_start = id.with("frost_scramble_start");
     let key_prev = id.with("frost_scramble_prev");
     let prev: Option<String> = ctx.data(|d| d.get_temp(key_prev));
-    let mut start: f64 = ctx
-        .data(|d| d.get_temp(key_start))
-        .unwrap_or(now);
+    let mut start: f64 = ctx.data(|d| d.get_temp(key_start)).unwrap_or(now);
     // Restart scramble whenever the text changes (or on first sight,
     // including the frame `active` first flips to true).
     if prev.as_deref() != Some(current) {
@@ -1078,17 +1099,17 @@ pub struct Theme {
     pub is_light: bool,
 
     // ── Surfaces — palette ──
-    pub bg_window:  egui::Color32,
-    pub bg_panel:   egui::Color32,
-    pub bg_raised:  egui::Color32,
-    pub bg_hover:   egui::Color32,
-    pub bg_input:   egui::Color32,
+    pub bg_window: egui::Color32,
+    pub bg_panel: egui::Color32,
+    pub bg_raised: egui::Color32,
+    pub bg_hover: egui::Color32,
+    pub bg_input: egui::Color32,
 
     // ── Surfaces — fill mode ──
     /// How [`pane_fill`] resolves. PRO uses `FromBg` (dark panel);
     /// GAME uses `FromAccent` so the entire pane takes the user's
     /// accent colour.
-    pub panel_fill_mode:   ColorMode,
+    pub panel_fill_mode: ColorMode,
     /// How [`section_fill`] resolves. Only consulted when
     /// `section_show_frame` is true.
     pub section_fill_mode: ColorMode,
@@ -1144,9 +1165,9 @@ pub struct Theme {
     pub pane_fade_scale: f32,
 
     // ── Text ──
-    pub text_primary:   egui::Color32,
+    pub text_primary: egui::Color32,
     pub text_secondary: egui::Color32,
-    pub text_disabled:  egui::Color32,
+    pub text_disabled: egui::Color32,
     /// How the section / pane title colour is resolved.
     pub title_color_mode: TextColorMode,
     /// Lerp fraction toward the title's surface applied AFTER
@@ -1281,17 +1302,17 @@ pub struct Theme {
 
     // ── Borders / strokes ──
     /// Base border colour (before the accent tint blend).
-    pub border_subtle:      egui::Color32,
+    pub border_subtle: egui::Color32,
     /// Inner-frame stroke colour for hover / active states.
-    pub border_inner:       egui::Color32,
+    pub border_inner: egui::Color32,
     /// Alpha applied to [`widget_border`] strokes.
-    pub border_alpha:       u8,
+    pub border_alpha: u8,
     /// Fraction of the accent colour blended into [`widget_border`].
     pub border_accent_tint: f32,
     /// Stroke width used for every frost surface (sections,
     /// subsections, group frames, inputs, …). `0.0` paints no border
     /// at all — handy for the GAME profile.
-    pub border_width:       f32,
+    pub border_width: f32,
     /// Alpha applied to the hairline row-separator painted between
     /// row widgets in a section body. Decoupled from
     /// [`border_alpha`] so a theme can hide panel borders while
@@ -1304,20 +1325,20 @@ pub struct Theme {
     // ── Glass ──
     /// Card alpha as a fraction of window alpha. PRO ≈ 0.76; GAME
     /// can flatten this to 1.0 + a flat fill to drop the glass effect.
-    pub glass_card_factor:  f32,
+    pub glass_card_factor: f32,
     /// Group alpha as a fraction of window alpha.
     pub glass_group_factor: f32,
     /// Fraction of the accent colour blended into glass surfaces.
     /// `0.0` produces a pure neutral fill — matches the flat,
     /// posterised look of game UIs.
-    pub glass_accent_tint:  f32,
+    pub glass_accent_tint: f32,
 
     // ── Shape ──
-    pub radius_widget:  u8,
+    pub radius_widget: u8,
     pub radius_compact: u8,
-    pub radius_sm:      u8,
-    pub radius_md:      u8,
-    pub radius_lg:      u8,
+    pub radius_sm: u8,
+    pub radius_md: u8,
+    pub radius_lg: u8,
 
     // ── Body row visuals ──
     /// PRO: false. GAME: true → row-level widgets paint an alternating
@@ -1342,7 +1363,7 @@ pub struct Theme {
     pub button_full_accent_on_press: bool,
     /// Accent-blend fraction for buttons at rest. PRO `0.08`, GAME
     /// `0.0` (flat panel under the button).
-    pub button_tint_rest:  f32,
+    pub button_tint_rest: f32,
     /// Accent-blend fraction for buttons on hover. PRO `0.16`, GAME
     /// `0.18` (a touch more pop on the bright accent panel).
     pub button_tint_hover: f32,
@@ -1353,9 +1374,9 @@ pub struct Theme {
     // ── Pane chrome ──
     /// Shadow blur radius for the floating pane window. PRO `24`,
     /// GAME `0` (hard-edge no-shadow look).
-    pub pane_shadow_blur:  u8,
+    pub pane_shadow_blur: u8,
     /// Shadow vertical offset. PRO `8`, GAME `0`.
-    pub pane_shadow_y:     i8,
+    pub pane_shadow_y: i8,
     /// Whether the pane title strip paints a 1 px hairline divider
     /// under the title. PRO true, GAME false.
     pub pane_show_title_divider: bool,
@@ -1375,16 +1396,16 @@ pub struct Theme {
     /// of a tree. PRO `1.0`, GAME `0.0` (guides off — flat list).
     pub tree_guide_width: f32,
     /// Snarl graph pin stroke width. PRO `1.0`, GAME `0.0`.
-    pub snarl_pin_width:  f32,
+    pub snarl_pin_width: f32,
 
     // ── Drag-reorder ghost ──
     /// Alpha applied to the accent fill of the section/ribbon-button
     /// drag-ghost rect. PRO `28` (faint), GAME `90` (visible against
     /// the accent panel).
-    pub ghost_fill_alpha:    u8,
+    pub ghost_fill_alpha: u8,
     /// Stroke width on the drag-ghost rect's accent border. PRO
     /// `1.5`, GAME `0.0` (no stroke — fill alone reads).
-    pub ghost_stroke_width:  f32,
+    pub ghost_stroke_width: f32,
 }
 
 /// PRO Light surface palette — paper-tinted neutrals matching
@@ -1392,17 +1413,17 @@ pub struct Theme {
 /// here; they come from the shared `TEXT_*_LIGHT` constants so all
 /// light variants pick the same body-text tones.
 pub const PRO_LIGHT_BG_WINDOW: egui::Color32 = egui::Color32::from_rgb(0xF5, 0xF5, 0xF7);
-pub const PRO_LIGHT_BG_PANEL:  egui::Color32 = egui::Color32::from_rgb(0xFF, 0xFF, 0xFF);
+pub const PRO_LIGHT_BG_PANEL: egui::Color32 = egui::Color32::from_rgb(0xFF, 0xFF, 0xFF);
 // Raised + input tiers tightened — the previous values (`F6F8FA`
 // raised, `FAFAFC` input) sat ~5 units off the white panel, so
 // dropdowns and button surfaces were effectively invisible. Mirrors
 // the Dark tier deltas (panel ± ~12 units) inverted toward darker
 // grey.
 pub const PRO_LIGHT_BG_RAISED: egui::Color32 = egui::Color32::from_rgb(0xF1, 0xF3, 0xF6);
-pub const PRO_LIGHT_BG_HOVER:  egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE8, 0xEC);
-pub const PRO_LIGHT_BG_INPUT:  egui::Color32 = egui::Color32::from_rgb(0xEF, 0xF1, 0xF4);
-pub const PRO_LIGHT_BORDER_SUBTLE:  egui::Color32 = egui::Color32::from_rgb(0xD1, 0xD9, 0xE0);
-pub const PRO_LIGHT_BORDER_INNER:   egui::Color32 = egui::Color32::from_rgb(0xC5, 0xCC, 0xD3);
+pub const PRO_LIGHT_BG_HOVER: egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE8, 0xEC);
+pub const PRO_LIGHT_BG_INPUT: egui::Color32 = egui::Color32::from_rgb(0xEF, 0xF1, 0xF4);
+pub const PRO_LIGHT_BORDER_SUBTLE: egui::Color32 = egui::Color32::from_rgb(0xD1, 0xD9, 0xE0);
+pub const PRO_LIGHT_BORDER_INNER: egui::Color32 = egui::Color32::from_rgb(0xC5, 0xCC, 0xD3);
 
 /// Built-in PRO profile — soft glass, rounded corners, subtle
 /// accent-tinted borders. Pick a [`Mode`] to flip between the
@@ -1413,13 +1434,21 @@ pub const fn theme_pro(mode: Mode) -> Theme {
     Theme {
         name: if dark { "PRO_DARK" } else { "PRO_LIGHT" },
         is_light: !dark,
-        bg_window:  if dark { BG_0_WINDOW } else { PRO_LIGHT_BG_WINDOW },
-        bg_panel:   if dark { BG_1_PANEL  } else { PRO_LIGHT_BG_PANEL  },
-        bg_raised:  if dark { BG_2_RAISED } else { PRO_LIGHT_BG_RAISED },
-        bg_hover:   if dark { BG_3_HOVER  } else { PRO_LIGHT_BG_HOVER  },
-        bg_input:   if dark { BG_4_INPUT  } else { PRO_LIGHT_BG_INPUT  },
-        panel_fill_mode:    ColorMode::FromBg,
-        section_fill_mode:  ColorMode::FromBg,
+        bg_window: if dark {
+            BG_0_WINDOW
+        } else {
+            PRO_LIGHT_BG_WINDOW
+        },
+        bg_panel: if dark { BG_1_PANEL } else { PRO_LIGHT_BG_PANEL },
+        bg_raised: if dark {
+            BG_2_RAISED
+        } else {
+            PRO_LIGHT_BG_RAISED
+        },
+        bg_hover: if dark { BG_3_HOVER } else { PRO_LIGHT_BG_HOVER },
+        bg_input: if dark { BG_4_INPUT } else { PRO_LIGHT_BG_INPUT },
+        panel_fill_mode: ColorMode::FromBg,
+        section_fill_mode: ColorMode::FromBg,
         section_show_frame: true,
         section_show_title_divider: true,
         section_pad_x: 4,
@@ -1437,9 +1466,21 @@ pub const fn theme_pro(mode: Mode) -> Theme {
         // Text — pulled from the SHARED light/dark tone constants so
         // every variant ends up with the same body-text colours. No
         // per-theme drift.
-        text_primary:   if dark { TEXT_PRIMARY }   else { TEXT_PRIMARY_LIGHT },
-        text_secondary: if dark { TEXT_SECONDARY } else { TEXT_SECONDARY_LIGHT },
-        text_disabled:  if dark { TEXT_DISABLED }  else { TEXT_DISABLED_LIGHT },
+        text_primary: if dark {
+            TEXT_PRIMARY
+        } else {
+            TEXT_PRIMARY_LIGHT
+        },
+        text_secondary: if dark {
+            TEXT_SECONDARY
+        } else {
+            TEXT_SECONDARY_LIGHT
+        },
+        text_disabled: if dark {
+            TEXT_DISABLED
+        } else {
+            TEXT_DISABLED_LIGHT
+        },
         // Title in accent in BOTH Dark and Light — keeps the kit's
         // signature "title tints with the user's accent" identity
         // across modes. If the user picks a low-contrast accent
@@ -1465,8 +1506,16 @@ pub const fn theme_pro(mode: Mode) -> Theme {
         row_separator_dash: None,
         section_title_trailing_rule: false,
         section_corner_ticks: 0.0,
-        border_subtle:      if dark { BORDER_SUBTLE } else { PRO_LIGHT_BORDER_SUBTLE },
-        border_inner:       if dark { BORDER_INNER }  else { PRO_LIGHT_BORDER_INNER  },
+        border_subtle: if dark {
+            BORDER_SUBTLE
+        } else {
+            PRO_LIGHT_BORDER_SUBTLE
+        },
+        border_inner: if dark {
+            BORDER_INNER
+        } else {
+            PRO_LIGHT_BORDER_INNER
+        },
         // Light borders are paler hairlines — full 230 alpha looks
         // too heavy on white; Primer / Linear settle around α 140.
         // Dark gets a softer alpha than Light — a light-grey
@@ -1476,9 +1525,9 @@ pub const fn theme_pro(mode: Mode) -> Theme {
         // whisper instead of competing with the surface tier.
         // PRO Light dialed down 160 → 100 so the borders sit lighter
         // on the white panels. Dark unchanged.
-        border_alpha:       if dark { 70 } else { 100 },
+        border_alpha: if dark { 70 } else { 100 },
         border_accent_tint: 0.06,
-        border_width:       1.0,
+        border_width: 1.0,
         // Light needs a stronger alpha than Dark — α 64 of an already
         // pale `PRO_LIGHT_BORDER_SUBTLE` over a near-white panel
         // collapses the separator into invisibility. Bumping to 110
@@ -1493,28 +1542,28 @@ pub const fn theme_pro(mode: Mode) -> Theme {
         // for the new bg_panel → bg_raised delta to actually read.
         // Hierarchy first; the glass effect is still preserved by the
         // outer window opacity slider.
-        glass_card_factor:  0.92,
+        glass_card_factor: 0.92,
         glass_group_factor: 0.78,
-        glass_accent_tint:  0.03,
-        radius_widget:  radius::WIDGET,
+        glass_accent_tint: 0.03,
+        radius_widget: radius::WIDGET,
         radius_compact: radius::COMPACT,
-        radius_sm:      radius::SM,
-        radius_md:      radius::MD,
-        radius_lg:      radius::LG,
+        radius_sm: radius::SM,
+        radius_md: radius::MD,
+        radius_lg: radius::LG,
         row_alternation: false,
         row_alt_lift: 0.0,
         button_full_accent_on_press: false,
-        button_tint_rest:  0.08,
+        button_tint_rest: 0.08,
         button_tint_hover: 0.16,
         button_tint_press: 0.30,
-        pane_shadow_blur:  24,
-        pane_shadow_y:     8,
+        pane_shadow_blur: 24,
+        pane_shadow_y: 8,
         pane_show_title_divider: true,
         pane_title_stripes: false,
         scramble_titles: false,
         tree_guide_width: 1.0,
-        snarl_pin_width:  1.0,
-        ghost_fill_alpha:   28,
+        snarl_pin_width: 1.0,
+        ghost_fill_alpha: 28,
         ghost_stroke_width: 1.5,
     }
 }
@@ -1523,14 +1572,14 @@ pub const fn theme_pro(mode: Mode) -> Theme {
 /// text. Text colours flow through the shared `TEXT_*_LIGHT`
 /// constants, not per-theme overrides.
 pub const GAME_LIGHT_BG_WINDOW: egui::Color32 = egui::Color32::from_rgb(0xF0, 0xF1, 0xF5);
-pub const GAME_LIGHT_BG_PANEL:  egui::Color32 = egui::Color32::from_rgb(0xFA, 0xFB, 0xFD);
+pub const GAME_LIGHT_BG_PANEL: egui::Color32 = egui::Color32::from_rgb(0xFA, 0xFB, 0xFD);
 // Raised + input tightened (same reasoning as PRO Light). Raised
 // flipped from `FFFFFF` (which was actually *brighter* than the
 // panel — wrong direction for a Light theme) to a tone visibly
 // darker than the panel. Input also pulled away from the panel.
 pub const GAME_LIGHT_BG_RAISED: egui::Color32 = egui::Color32::from_rgb(0xF1, 0xF3, 0xF7);
-pub const GAME_LIGHT_BG_HOVER:  egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE8, 0xEE);
-pub const GAME_LIGHT_BG_INPUT:  egui::Color32 = egui::Color32::from_rgb(0xEE, 0xF0, 0xF5);
+pub const GAME_LIGHT_BG_HOVER: egui::Color32 = egui::Color32::from_rgb(0xE6, 0xE8, 0xEE);
+pub const GAME_LIGHT_BG_INPUT: egui::Color32 = egui::Color32::from_rgb(0xEE, 0xF0, 0xF5);
 
 /// Built-in GAME profile — square corners, accent-tinted panels,
 /// bracket-decorated titles on a solid accent banner, dashed row
@@ -1549,18 +1598,44 @@ pub const fn theme_game(mode: Mode) -> Theme {
     Theme {
         name: if dark { "GAME_DARK" } else { "GAME_LIGHT" },
         is_light: !dark,
-        bg_window:  if dark { egui::Color32::from_rgb(0x08, 0x0A, 0x12) } else { GAME_LIGHT_BG_WINDOW },
-        bg_panel:   if dark { egui::Color32::from_rgb(0x10, 0x14, 0x1F) } else { GAME_LIGHT_BG_PANEL },
-        bg_raised:  if dark { egui::Color32::from_rgb(0x16, 0x1B, 0x29) } else { GAME_LIGHT_BG_RAISED },
-        bg_hover:   if dark { egui::Color32::from_rgb(0x1F, 0x26, 0x38) } else { GAME_LIGHT_BG_HOVER },
-        bg_input:   if dark { egui::Color32::from_rgb(0x06, 0x08, 0x0E) } else { GAME_LIGHT_BG_INPUT },
+        bg_window: if dark {
+            egui::Color32::from_rgb(0x08, 0x0A, 0x12)
+        } else {
+            GAME_LIGHT_BG_WINDOW
+        },
+        bg_panel: if dark {
+            egui::Color32::from_rgb(0x10, 0x14, 0x1F)
+        } else {
+            GAME_LIGHT_BG_PANEL
+        },
+        bg_raised: if dark {
+            egui::Color32::from_rgb(0x16, 0x1B, 0x29)
+        } else {
+            GAME_LIGHT_BG_RAISED
+        },
+        bg_hover: if dark {
+            egui::Color32::from_rgb(0x1F, 0x26, 0x38)
+        } else {
+            GAME_LIGHT_BG_HOVER
+        },
+        bg_input: if dark {
+            egui::Color32::from_rgb(0x06, 0x08, 0x0E)
+        } else {
+            GAME_LIGHT_BG_INPUT
+        },
         // Panel surface flows through `FromAccent` with the mode's
         // brightness target. Dark mode: lerp 22 % toward BLACK,
         // producing the deep accent-tinted tactical surface. Light
         // mode: lerp 18 % toward WHITE, producing a pale
         // accent-tinted paper surface.
-        panel_fill_mode:   ColorMode::FromAccent { lerp_factor, lerp_target },
-        section_fill_mode: ColorMode::FromAccent { lerp_factor, lerp_target },
+        panel_fill_mode: ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        },
+        section_fill_mode: ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        },
         section_show_frame: true,
         section_show_title_divider: false,
         // Padding — `pad_y = 8` so the last row in each section gets
@@ -1586,9 +1661,21 @@ pub const fn theme_game(mode: Mode) -> Theme {
         // tones for Dark; aligning with the canonical `TEXT_*` set
         // means a body-row label is identical across PRO and GAME
         // for the same Mode.
-        text_primary:   if dark { TEXT_PRIMARY }   else { TEXT_PRIMARY_LIGHT },
-        text_secondary: if dark { TEXT_SECONDARY } else { TEXT_SECONDARY_LIGHT },
-        text_disabled:  if dark { TEXT_DISABLED }  else { TEXT_DISABLED_LIGHT },
+        text_primary: if dark {
+            TEXT_PRIMARY
+        } else {
+            TEXT_PRIMARY_LIGHT
+        },
+        text_secondary: if dark {
+            TEXT_SECONDARY
+        } else {
+            TEXT_SECONDARY_LIGHT
+        },
+        text_disabled: if dark {
+            TEXT_DISABLED
+        } else {
+            TEXT_DISABLED_LIGHT
+        },
         // Title in pure accent — a different *hue* from the body's
         // near-black contrast text. On a 65 %-lerp accent panel, the
         // saturated accent reads ~35 % brighter than the panel, so
@@ -1655,31 +1742,31 @@ pub const fn theme_game(mode: Mode) -> Theme {
         // pale accent-tinted panel a #80 grey at α 60 disappears,
         // so Light dropping closer to the text colour keeps the
         // dashed dividers visible.
-        border_subtle:      if dark {
+        border_subtle: if dark {
             egui::Color32::from_rgb(0x80, 0x80, 0x80)
         } else {
             egui::Color32::from_rgb(0x6B, 0x70, 0x78)
         },
-        border_inner:       egui::Color32::from_rgb(0x1F, 0x26, 0x38),
+        border_inner: egui::Color32::from_rgb(0x1F, 0x26, 0x38),
         // GAME Dark borders — alpha + stroke width both reduced
         // ~37 % from the previous (α 110, w 1.0): the user wanted a
         // 30 % thickness drop on GAME, plus another 10 % on Dark
         // (`0.7 × 0.9 ≈ 0.63`). Light still has no border at all.
-        border_alpha:       if dark { 70 } else { 0 },
+        border_alpha: if dark { 70 } else { 0 },
         border_accent_tint: 0.0,
-        border_width:       if dark { 0.63 } else { 0.0 },
+        border_width: if dark { 0.63 } else { 0.0 },
         // GAME row separators — same 30 % cut on Light, additional
         // 10 % on Dark. Pushed further down on Dark so the dashed
         // hairlines just whisper between rows.
         row_separator_alpha: if dark { 50 } else { 56 },
-        glass_card_factor:  1.0,
+        glass_card_factor: 1.0,
         glass_group_factor: 1.0,
-        glass_accent_tint:  0.0,
-        radius_widget:  0,
+        glass_accent_tint: 0.0,
+        radius_widget: 0,
         radius_compact: 0,
-        radius_sm:      0,
-        radius_md:      0,
-        radius_lg:      0,
+        radius_sm: 0,
+        radius_md: 0,
+        radius_lg: 0,
         row_alternation: false,
         row_alt_lift: 0.0,
         button_full_accent_on_press: true,
@@ -1687,17 +1774,17 @@ pub const fn theme_game(mode: Mode) -> Theme {
         // 0.12 so the rest tier picks up `surface_lift_target` and
         // the button reads as visibly raised (Dark) / sunken (Light)
         // against the GAME accent panel.
-        button_tint_rest:  0.12,
+        button_tint_rest: 0.12,
         button_tint_hover: 0.18,
         button_tint_press: 0.40,
-        pane_shadow_blur:  0,
-        pane_shadow_y:     0,
+        pane_shadow_blur: 0,
+        pane_shadow_y: 0,
         pane_show_title_divider: false,
         pane_title_stripes: true,
         scramble_titles: true,
         tree_guide_width: 0.0,
-        snarl_pin_width:  0.0,
-        ghost_fill_alpha:   90,
+        snarl_pin_width: 0.0,
+        ghost_fill_alpha: 90,
         ghost_stroke_width: 0.0,
     }
 }
@@ -1709,10 +1796,8 @@ static ACTIVE_ACCENT: core::sync::atomic::AtomicU32 =
     core::sync::atomic::AtomicU32::new(0xE6E6E8FF);
 
 fn set_active_accent(c: egui::Color32) {
-    let p = ((c.r() as u32) << 24)
-        | ((c.g() as u32) << 16)
-        | ((c.b() as u32) << 8)
-        | (c.a() as u32);
+    let p =
+        ((c.r() as u32) << 24) | ((c.g() as u32) << 16) | ((c.b() as u32) << 8) | (c.a() as u32);
     ACTIVE_ACCENT.store(p, Ordering::Relaxed);
 }
 
@@ -1733,8 +1818,7 @@ pub fn active_accent() -> egui::Color32 {
 
 /// Lazily-initialised storage for the active theme. Single-process
 /// singleton, read on every widget paint.
-static ACTIVE_THEME: std::sync::OnceLock<std::sync::RwLock<Theme>> =
-    std::sync::OnceLock::new();
+static ACTIVE_THEME: std::sync::OnceLock<std::sync::RwLock<Theme>> = std::sync::OnceLock::new();
 
 fn theme_lock() -> &'static std::sync::RwLock<Theme> {
     ACTIVE_THEME.get_or_init(|| std::sync::RwLock::new(theme_pro(Mode::Dark)))
@@ -1765,11 +1849,7 @@ pub fn theme() -> Theme {
 /// The painter's clip-rect is set to `rect` so the slanted
 /// parallelograms can extend past the rect edges without overflowing
 /// the strip — the GPU clips them to the strip's exact bounds.
-pub fn paint_caution_stripes(
-    painter: &egui::Painter,
-    rect: egui::Rect,
-    accent: egui::Color32,
-) {
+pub fn paint_caution_stripes(painter: &egui::Painter, rect: egui::Rect, accent: egui::Color32) {
     if rect.width() <= 0.0 || rect.height() <= 0.0 {
         return;
     }
@@ -1780,12 +1860,7 @@ pub fn paint_caution_stripes(
     // "accent-tinted band / pane band", same colour family on both
     // sides, no harsh second colour.
     let solid = accent;
-    let translucent = egui::Color32::from_rgba_unmultiplied(
-        accent.r(),
-        accent.g(),
-        accent.b(),
-        51,
-    );
+    let translucent = egui::Color32::from_rgba_unmultiplied(accent.r(), accent.g(), accent.b(), 51);
 
     // Width of a single diagonal slab. Pattern period = STRIPE_W*2
     // (one solid + one translucent).
@@ -1837,11 +1912,12 @@ pub fn paint_caution_stripes(
 fn resolve_color(mode: ColorMode, fallback: egui::Color32, accent: egui::Color32) -> egui::Color32 {
     match mode {
         ColorMode::FromBg => fallback,
-        ColorMode::FromAccent { lerp_factor, lerp_target } => {
+        ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        } => {
             let f = lerp_factor.clamp(0.0, 1.0);
-            let lerp = |a: u8, b: u8| {
-                ((a as f32) * (1.0 - f) + (b as f32) * f).round() as u8
-            };
+            let lerp = |a: u8, b: u8| ((a as f32) * (1.0 - f) + (b as f32) * f).round() as u8;
             egui::Color32::from_rgb(
                 lerp(lerp_target.r(), accent.r()),
                 lerp(lerp_target.g(), accent.g()),
@@ -1991,11 +2067,7 @@ pub fn adapt_accent_to_mode(accent: egui::Color32, is_light: bool) -> egui::Colo
 pub(crate) fn lerp_rgb(a: egui::Color32, b: egui::Color32, t: f32) -> egui::Color32 {
     let f = t.clamp(0.0, 1.0);
     let lerp = |x: u8, y: u8| ((x as f32) * (1.0 - f) + (y as f32) * f).round() as u8;
-    egui::Color32::from_rgb(
-        lerp(a.r(), b.r()),
-        lerp(a.g(), b.g()),
-        lerp(a.b(), b.b()),
-    )
+    egui::Color32::from_rgb(lerp(a.r(), b.r()), lerp(a.g(), b.g()), lerp(a.b(), b.b()))
 }
 
 /// The neutral fill used for "track" surfaces — slider / progress
@@ -2051,7 +2123,10 @@ pub fn paint_dashed_line(
 pub fn subsection_fill(accent: egui::Color32) -> egui::Color32 {
     let th = theme();
     match th.panel_fill_mode {
-        ColorMode::FromAccent { lerp_factor, lerp_target } => {
+        ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        } => {
             let base = lerp_rgb(lerp_target, accent, lerp_factor);
             lerp_rgb(base, raise_target(lerp_target), 0.06)
         }
@@ -2115,7 +2190,10 @@ pub fn row_alt_fill(accent: egui::Color32, row_index: u32) -> Option<egui::Color
 pub fn track_fill(accent: egui::Color32) -> egui::Color32 {
     let th = theme();
     match th.panel_fill_mode {
-        ColorMode::FromAccent { lerp_factor, lerp_target } => {
+        ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        } => {
             // Track sits one tier ABOVE the panel — raise toward
             // the opposite of the panel's `lerp_target` so dark
             // panels raise toward white and light panels raise
@@ -2138,7 +2216,10 @@ pub fn track_fill(accent: egui::Color32) -> egui::Color32 {
 pub fn popup_fill(accent: egui::Color32) -> egui::Color32 {
     let th = theme();
     match th.panel_fill_mode {
-        ColorMode::FromAccent { lerp_factor, lerp_target } => {
+        ColorMode::FromAccent {
+            lerp_factor,
+            lerp_target,
+        } => {
             // Popup sits one tier ABOVE the panel — raises toward
             // the opposite of the panel's `lerp_target` so it works
             // identically in dark and light modes.
@@ -2280,15 +2361,11 @@ pub fn divider(ui: &mut egui::Ui) {
         return;
     }
     let full_width = ui.available_width();
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(full_width, 1.0),
-        egui::Sense::empty(),
-    );
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(full_width, 1.0), egui::Sense::empty());
     let th = theme();
     let base = outline_base();
-    let color = egui::Color32::from_rgba_unmultiplied(
-        base.r(), base.g(), base.b(), th.border_alpha,
-    );
+    let color =
+        egui::Color32::from_rgba_unmultiplied(base.r(), base.g(), base.b(), th.border_alpha);
     ui.painter().line_segment(
         [rect.left_center(), rect.right_center()],
         egui::Stroke::new(bw, color),
@@ -2306,15 +2383,11 @@ pub fn thin_divider(ui: &mut egui::Ui) {
         return;
     }
     let full_width = ui.available_width();
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(full_width, 1.0),
-        egui::Sense::empty(),
-    );
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(full_width, 1.0), egui::Sense::empty());
     let th = theme();
     let base = outline_base();
-    let color = egui::Color32::from_rgba_unmultiplied(
-        base.r(), base.g(), base.b(), th.border_alpha,
-    );
+    let color =
+        egui::Color32::from_rgba_unmultiplied(base.r(), base.g(), base.b(), th.border_alpha);
     ui.painter().line_segment(
         [rect.left_center(), rect.right_center()],
         egui::Stroke::new(bw, color),
@@ -2345,7 +2418,10 @@ pub fn body_label(label: &str) -> egui::RichText {
 /// dim-against-section helper so it never decays into "grey on
 /// bright accent" under GAME.
 pub fn caption(label: &str) -> egui::RichText {
-    egui::RichText::new(label).small().italics().color(on_section_dim())
+    egui::RichText::new(label)
+        .small()
+        .italics()
+        .color(on_section_dim())
 }
 
 /// Text colour for paint on top of any fill. **Mode-driven** —

@@ -32,18 +32,15 @@ use std::hash::Hash;
 use egui;
 
 pub use crate::features::snarl::{
-    ui::{
-        AnyPins, BackgroundPattern, Grid, NodeLayout, PinInfo, PinPlacement, PinShape,
-        SnarlPin, SnarlStyle, SnarlViewer, SnarlWidget,
-    },
     InPin, InPinId, NodeId, OutPin, OutPinId, Snarl,
+    ui::{
+        AnyPins, BackgroundPattern, Grid, NodeLayout, PinInfo, PinPlacement, PinShape, SnarlPin,
+        SnarlStyle, SnarlViewer, SnarlWidget,
+    },
 };
 
 use crate::maximize::maximizable;
-use crate::style::{
-    glass_alpha_card, glass_alpha_window, glass_fill, widget_border,
-    BG_2_RAISED,
-};
+use crate::style::{BG_2_RAISED, glass_alpha_card, glass_alpha_window, glass_fill, widget_border};
 
 /// Build a [`SnarlStyle`] that inherits the frost palette + border
 /// language. Call per-frame with the current accent so the graph
@@ -66,8 +63,15 @@ use crate::style::{
 /// selection interactions remain familiar to upstream users.
 pub fn frost_snarl_style(accent: egui::Color32) -> SnarlStyle {
     let node_frame = egui::Frame::new()
-        .fill(glass_fill(crate::style::theme().bg_raised, accent, glass_alpha_card()))
-        .stroke(egui::Stroke::new(crate::style::theme().border_width, widget_border(accent)))
+        .fill(glass_fill(
+            crate::style::theme().bg_raised,
+            accent,
+            glass_alpha_card(),
+        ))
+        .stroke(egui::Stroke::new(
+            crate::style::theme().border_width,
+            widget_border(accent),
+        ))
         .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_md))
         .inner_margin(egui::Margin::symmetric(8, 4));
 
@@ -105,7 +109,10 @@ pub fn frost_snarl_style(accent: egui::Color32) -> SnarlStyle {
         bg_frame: Some(
             egui::Frame::new()
                 .fill(bg_fill)
-                .stroke(egui::Stroke::new(crate::style::theme().border_width, widget_border(accent)))
+                .stroke(egui::Stroke::new(
+                    crate::style::theme().border_width,
+                    widget_border(accent),
+                ))
                 .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_lg))
                 .inner_margin(egui::Margin::same(2)),
         ),
@@ -187,11 +194,8 @@ pub fn frost_snarl<T, V: SnarlViewer<T>>(
         let size = ui.available_size();
         let ctx = ui.ctx().clone();
         let mut version: u32 = ctx.data(|d| d.get_temp(version_id)).unwrap_or(0);
-        let last_sz_opt: Option<egui::Vec2> =
-            ctx.data(|d| d.get_temp::<egui::Vec2>(last_sz_id));
-        let settle_left: u32 = ctx
-            .data(|d| d.get_temp::<u32>(settle_id))
-            .unwrap_or(0);
+        let last_sz_opt: Option<egui::Vec2> = ctx.data(|d| d.get_temp::<egui::Vec2>(last_sz_id));
+        let settle_left: u32 = ctx.data(|d| d.get_temp::<u32>(settle_id)).unwrap_or(0);
 
         // A usable viewport is any rect with both dims >= 10 px —
         // below that, egui-snarl's `initial` computes a degenerate

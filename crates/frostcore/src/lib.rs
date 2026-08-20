@@ -48,16 +48,16 @@ pub mod widgets;
 
 // Crate-root re-exports — stable surface so consumers don't have
 // to reach into submodules.
-pub use command_palette::{command_palette, CommandPaletteState, PaletteItem};
-pub use floating::{floating_window, floating_window_scoped, PaneBuilder};
+pub use command_palette::{CommandPaletteState, PaletteItem, command_palette};
+pub use floating::{PaneBuilder, floating_window, floating_window_scoped};
 pub use maximize::{
     header_action_maximize, is_any_maximized, is_maximized, maximizable, maximize_state_key,
 };
 pub use ribbon::{
+    Bar, BarRibbon, RibbonButton, RibbonClick, RibbonCluster, RibbonConstraint, RibbonDef,
+    RibbonDrag, RibbonEdge, RibbonGlyph, RibbonItem, RibbonKind, RibbonLayout, RibbonMode,
+    RibbonOpen, RibbonPlacement, RibbonRole, RibbonWidth, Side, SideActive, SideRibbon,
     draw_assembly, draw_ribbon_buttons, find_item, find_ribbon, floating_window_for_item,
-    paint_drop_ghost, panel_anchor, panel_anchor_for_item, Bar, BarRibbon, RibbonButton,
-    RibbonClick, RibbonCluster, RibbonConstraint, RibbonDef, RibbonDrag, RibbonEdge,
-    RibbonGlyph, RibbonItem, RibbonKind, RibbonLayout, RibbonMode, RibbonOpen,
-    RibbonPlacement, RibbonRole, RibbonWidth, Side, SideActive, SideRibbon,
+    paint_drop_ghost, panel_anchor, panel_anchor_for_item,
 };
-pub use style::{apply_theme, set_glass_opacity, AccentColor, GlassOpacity};
+pub use style::{AccentColor, GlassOpacity, apply_theme, set_glass_opacity};

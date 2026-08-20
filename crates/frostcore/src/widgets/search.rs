@@ -36,24 +36,34 @@ const GLYPH_W: f32 = 18.0;
 /// Padding between the text and the glyph columns.
 const TEXT_PAD: f32 = 4.0;
 
-/// Render a search field bound to `text`. Pass `placeholder` to
-/// show a dim hint when the buffer is empty. Returns the
-/// `egui::Response` from the inner `TextEdit` — inspect
-/// `.changed()` to debounce / run the search. When the user
-/// clicks the trailing `✕`, the buffer is cleared and the
-/// response is marked changed.
+/// Renders a search field and returns its text-edit response.
+///
+/// Use [`search_field_with_clear`] when the caller needs to distinguish
+/// the trailing clear button from ordinary text editing.
 pub fn search_field(
     ui: &mut egui::Ui,
     text: &mut String,
     placeholder: &str,
     accent: egui::Color32,
 ) -> egui::Response {
+    search_field_with_clear(ui, text, placeholder, accent).0
+}
+
+/// Renders a search field and returns its text-edit response together
+/// with whether the trailing clear button was clicked this frame.
+/// `egui::Response` from the inner `TextEdit` — inspect
+/// `.changed()` to debounce / run the search. When the user
+/// clicks the trailing `✕`, the buffer is cleared and the
+/// response is marked changed.
+pub fn search_field_with_clear(
+    ui: &mut egui::Ui,
+    text: &mut String,
+    placeholder: &str,
+    accent: egui::Color32,
+) -> (egui::Response, bool) {
     flush_pending_separator(ui);
     let w = ui.available_width();
-    let (rect, _) = ui.allocate_exact_size(
-        egui::vec2(w, SEARCH_H),
-        egui::Sense::hover(),
-    );
+    let (rect, _) = ui.allocate_exact_size(egui::vec2(w, SEARCH_H), egui::Sense::hover());
 
     // Background + border — single accent-tinted glass surface,
     // same recipe a dropdown trigger / DragValue input would use.
@@ -151,5 +161,5 @@ pub fn search_field(
         // look at `.changed()` to drive their filter.
         resp.mark_changed();
     }
-    resp
+    (resp, cleared)
 }

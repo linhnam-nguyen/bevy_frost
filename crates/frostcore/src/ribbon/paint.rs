@@ -6,7 +6,7 @@
 use egui;
 
 use crate::style::{
-    glass_alpha_card, glass_alpha_window, glass_fill, BG_1_PANEL, BG_2_RAISED, BORDER_SUBTLE,
+    BG_1_PANEL, BG_2_RAISED, BORDER_SUBTLE, glass_alpha_card, glass_alpha_window, glass_fill,
 };
 
 /// sRGB lerp on RGB channels, alpha left at 255. Local copy so the
@@ -202,7 +202,11 @@ pub(crate) fn paint_ribbon_button(
     } else {
         glass_fill(bg_idle, accent, glass_alpha_window())
     };
-    let stroke = if is_active { accent } else { crate::style::widget_border(accent) };
+    let stroke = if is_active {
+        accent
+    } else {
+        crate::style::widget_border(accent)
+    };
     let _ = (BG_1_PANEL, BG_2_RAISED, BORDER_SUBTLE);
     painter.rect(
         rect,

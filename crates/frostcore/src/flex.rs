@@ -20,6 +20,6 @@
 //! `FlexJustify`, `FlexAlign`, `FlexAlignContent`, `Size`, etc.
 
 pub use crate::features::flex::{
-    item, Flex, FlexAlign, FlexAlignContent, FlexContainerResponse, FlexContainerUi,
-    FlexDirection, FlexInstance, FlexItem, FlexJustify, FlexWidget, Size,
+    Flex, FlexAlign, FlexAlignContent, FlexContainerResponse, FlexContainerUi, FlexDirection,
+    FlexInstance, FlexItem, FlexJustify, FlexWidget, Size, item,
 };

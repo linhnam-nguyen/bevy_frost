@@ -22,9 +22,7 @@
 
 use egui;
 
-use crate::style::{
-    glass_alpha_card, glass_alpha_window, glass_fill, widget_border, BG_1_PANEL,
-};
+use crate::style::{BG_1_PANEL, glass_alpha_card, glass_alpha_window, glass_fill, widget_border};
 
 /// Attach a frost-styled context menu to `resp`. Opens on
 /// secondary-click (right-click on desktop, long-press on touch),
@@ -35,8 +33,15 @@ pub fn context_menu_frost(
     add_contents: impl FnOnce(&mut egui::Ui),
 ) {
     let frame = egui::Frame::new()
-        .fill(glass_fill(crate::style::popup_fill(accent), accent, glass_alpha_window()))
-        .stroke(egui::Stroke::new(crate::style::theme().border_width, widget_border(accent)))
+        .fill(glass_fill(
+            crate::style::popup_fill(accent),
+            accent,
+            glass_alpha_window(),
+        ))
+        .stroke(egui::Stroke::new(
+            crate::style::theme().border_width,
+            widget_border(accent),
+        ))
         .corner_radius(egui::CornerRadius::same(crate::style::theme().radius_md))
         .inner_margin(egui::Margin::symmetric(4, 4))
         .shadow(egui::epaint::Shadow {
@@ -46,14 +51,12 @@ pub fn context_menu_frost(
             color: egui::Color32::from_black_alpha(120),
         });
 
-    egui::Popup::context_menu(resp)
-        .frame(frame)
-        .show(|ui| {
-            // Keep rows snug so the menu looks like a tidy list,
-            // not a floating form — same cadence the foldable
-            // section body uses.
-            ui.spacing_mut().item_spacing.y = 0.0;
-            let _ = glass_alpha_card(); // imported for future use; suppress unused
-            add_contents(ui);
-        });
+    egui::Popup::context_menu(resp).frame(frame).show(|ui| {
+        // Keep rows snug so the menu looks like a tidy list,
+        // not a floating form — same cadence the foldable
+        // section body uses.
+        ui.spacing_mut().item_spacing.y = 0.0;
+        let _ = glass_alpha_card(); // imported for future use; suppress unused
+        add_contents(ui);
+    });
 }

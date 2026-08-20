@@ -30,7 +30,7 @@ use bevy::pbr::{DistanceFog, FogFalloff};
 use bevy::prelude::*;
 use bevy::window::{PresentMode, PrimaryWindow};
 use bevy::winit::WinitSettings;
-use bevy_egui::{egui, EguiContexts, EguiPlugin, EguiPrimaryContextPass};
+use bevy_egui::{EguiContexts, EguiPlugin, EguiPrimaryContextPass, egui};
 use bevy_glacial::prelude::*;
 
 // Drop-in faster allocator. egui's tessellator hammers the global
@@ -42,10 +42,10 @@ use bevy_glacial::prelude::*;
 #[cfg(not(target_arch = "wasm32"))]
 #[global_allocator]
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+use bevy_frost::code::{Syntax, frost_code_editor};
 use bevy_frost::prelude::*;
-use bevy_frost::code::{frost_code_editor, Syntax};
 use bevy_frost::snarl::{
-    frost_snarl, InPin, InPinId, OutPin, OutPinId, PinInfo, Snarl, SnarlPin, SnarlViewer,
+    InPin, InPinId, OutPin, OutPinId, PinInfo, Snarl, SnarlPin, SnarlViewer, frost_snarl,
 };
 use bevy_frost::style::srgb_to_egui;
 
@@ -70,28 +70,92 @@ const RIBBON_RIGHT: &str = "demo_ribbon_right";
 //   when the editor is maximised.
 
 const GENERAL_PALETTE_ITEMS: &[PaletteItem] = &[
-    PaletteItem { id: "open_widgets",    label: "Open Widgets pane",    hint: Some("W") },
-    PaletteItem { id: "open_containers", label: "Open Containers pane", hint: Some("C") },
-    PaletteItem { id: "open_scene",      label: "Open Scene pane",      hint: Some("S") },
-    PaletteItem { id: "open_editor",     label: "Open Editor pane",     hint: Some("E") },
-    PaletteItem { id: "open_theme",      label: "Open Theme pane",      hint: Some("T") },
-    PaletteItem { id: "open_keys",       label: "Open Keys pane",       hint: Some("K") },
-    PaletteItem { id: "open_about",      label: "Open About pane",      hint: Some("?") },
-    PaletteItem { id: "close_all",       label: "Close all panes",      hint: None      },
-    PaletteItem { id: "reset_accent",    label: "Reset Accent colour",  hint: None      },
-    PaletteItem { id: "full_glass",      label: "Glass opacity: 100",   hint: None      },
-    PaletteItem { id: "half_glass",      label: "Glass opacity: 50",    hint: None      },
+    PaletteItem {
+        id: "open_widgets",
+        label: "Open Widgets pane",
+        hint: Some("W"),
+    },
+    PaletteItem {
+        id: "open_containers",
+        label: "Open Containers pane",
+        hint: Some("C"),
+    },
+    PaletteItem {
+        id: "open_scene",
+        label: "Open Scene pane",
+        hint: Some("S"),
+    },
+    PaletteItem {
+        id: "open_editor",
+        label: "Open Editor pane",
+        hint: Some("E"),
+    },
+    PaletteItem {
+        id: "open_theme",
+        label: "Open Theme pane",
+        hint: Some("T"),
+    },
+    PaletteItem {
+        id: "open_keys",
+        label: "Open Keys pane",
+        hint: Some("K"),
+    },
+    PaletteItem {
+        id: "open_about",
+        label: "Open About pane",
+        hint: Some("?"),
+    },
+    PaletteItem {
+        id: "close_all",
+        label: "Close all panes",
+        hint: None,
+    },
+    PaletteItem {
+        id: "reset_accent",
+        label: "Reset Accent colour",
+        hint: None,
+    },
+    PaletteItem {
+        id: "full_glass",
+        label: "Glass opacity: 100",
+        hint: None,
+    },
+    PaletteItem {
+        id: "half_glass",
+        label: "Glass opacity: 50",
+        hint: None,
+    },
 ];
 
 const GRAPH_PALETTE_ITEMS: &[PaletteItem] = &[
-    PaletteItem { id: "graph_add_number", label: "Graph · Add Number node", hint: None },
-    PaletteItem { id: "graph_add_add",    label: "Graph · Add Add node",    hint: None },
-    PaletteItem { id: "graph_add_output", label: "Graph · Add Output node", hint: None },
+    PaletteItem {
+        id: "graph_add_number",
+        label: "Graph · Add Number node",
+        hint: None,
+    },
+    PaletteItem {
+        id: "graph_add_add",
+        label: "Graph · Add Add node",
+        hint: None,
+    },
+    PaletteItem {
+        id: "graph_add_output",
+        label: "Graph · Add Output node",
+        hint: None,
+    },
 ];
 
 const CODE_PALETTE_ITEMS: &[PaletteItem] = &[
-    PaletteItem { id: "code_wipe",  label: "Source · Clear buffer", hint: None },
-    PaletteItem { id: "code_reset", label: "Source · Reset to seed", hint: None },
+    PaletteItem {
+        id: "code_wipe",
+        label: "Source · Clear buffer",
+        hint: None,
+    },
+    PaletteItem {
+        id: "code_reset",
+        label: "Source · Reset to seed",
+        hint: None,
+    },
 ];
 
 const MENU_WIDGETS: &str = "demo_menu_widgets";
@@ -254,14 +318,7 @@ fn main() {
         // systems likewise come from `GlacialPlugins`. Demo
         // only keeps the cube-picking + swatch-selection bits.
         .add_systems(Startup, setup_scene)
-        .add_systems(
-            Update,
-            (
-                pick_cube,
-                update_swatch_selection,
-            )
-                .chain(),
-        )
+        .add_systems(Update, (pick_cube, update_swatch_selection).chain())
         .add_systems(EguiPrimaryContextPass, (draw_ribbons, draw_panels).chain())
         .run();
 }
@@ -284,8 +341,7 @@ fn trim_egui_systems(
         //   - pointer events from non-window devices (we only have
         //     the primary cursor)
         //   - touch on non-window devices
-        s.input_system_settings
-            .run_write_file_dnd_messages_system = false;
+        s.input_system_settings.run_write_file_dnd_messages_system = false;
         s.input_system_settings
             .run_write_non_window_pointer_moved_messages_system = false;
         s.input_system_settings
@@ -562,15 +618,27 @@ fn default_graph() -> Snarl<GraphNode> {
     let out = g.insert_node(egui::pos2(420.0, 80.0), GraphNode::Output);
     g.connect(
         OutPinId { node: a, output: 0 },
-        InPinId { node: add, input: 0 },
+        InPinId {
+            node: add,
+            input: 0,
+        },
     );
     g.connect(
         OutPinId { node: b, output: 0 },
-        InPinId { node: add, input: 1 },
+        InPinId {
+            node: add,
+            input: 1,
+        },
     );
     g.connect(
-        OutPinId { node: add, output: 0 },
-        InPinId { node: out, input: 0 },
+        OutPinId {
+            node: add,
+            output: 0,
+        },
+        InPinId {
+            node: out,
+            input: 0,
+        },
     );
     g
 }
@@ -662,7 +730,15 @@ fn default_scene_tree() -> Vec<SceneNode> {
                 red,
                 &["rig"],
                 vec![
-                    node("/World/Robot/base_link", "base_link", NodeKind::Mesh, false, red, &[], vec![]),
+                    node(
+                        "/World/Robot/base_link",
+                        "base_link",
+                        NodeKind::Mesh,
+                        false,
+                        red,
+                        &[],
+                        vec![],
+                    ),
                     node(
                         "/World/Robot/arm",
                         "arm",
@@ -671,9 +747,33 @@ fn default_scene_tree() -> Vec<SceneNode> {
                         red,
                         &["anim"],
                         vec![
-                            node("/World/Robot/arm/shoulder", "shoulder", NodeKind::Mesh, false, red, &["anim"], vec![]),
-                            node("/World/Robot/arm/elbow", "elbow", NodeKind::Mesh, false, red, &["anim"], vec![]),
-                            node("/World/Robot/arm/gripper", "gripper", NodeKind::Mesh, false, red, &["anim", "inst"], vec![]),
+                            node(
+                                "/World/Robot/arm/shoulder",
+                                "shoulder",
+                                NodeKind::Mesh,
+                                false,
+                                red,
+                                &["anim"],
+                                vec![],
+                            ),
+                            node(
+                                "/World/Robot/arm/elbow",
+                                "elbow",
+                                NodeKind::Mesh,
+                                false,
+                                red,
+                                &["anim"],
+                                vec![],
+                            ),
+                            node(
+                                "/World/Robot/arm/gripper",
+                                "gripper",
+                                NodeKind::Mesh,
+                                false,
+                                red,
+                                &["anim", "inst"],
+                                vec![],
+                            ),
                         ],
                     ),
                 ],
@@ -686,7 +786,15 @@ fn default_scene_tree() -> Vec<SceneNode> {
                 grey,
                 &[],
                 vec![
-                    node("/World/Environment/Ground", "Ground", NodeKind::Mesh, false, green, &["subdiv"], vec![]),
+                    node(
+                        "/World/Environment/Ground",
+                        "Ground",
+                        NodeKind::Mesh,
+                        false,
+                        green,
+                        &["subdiv"],
+                        vec![],
+                    ),
                     node(
                         "/World/Environment/Lights",
                         "Lights",
@@ -695,14 +803,46 @@ fn default_scene_tree() -> Vec<SceneNode> {
                         yellow,
                         &[],
                         vec![
-                            node("/World/Environment/Lights/Key", "KeyLight", NodeKind::Light, false, yellow, &["anim"], vec![]),
-                            node("/World/Environment/Lights/Fill", "FillLight", NodeKind::Light, false, yellow, &[], vec![]),
+                            node(
+                                "/World/Environment/Lights/Key",
+                                "KeyLight",
+                                NodeKind::Light,
+                                false,
+                                yellow,
+                                &["anim"],
+                                vec![],
+                            ),
+                            node(
+                                "/World/Environment/Lights/Fill",
+                                "FillLight",
+                                NodeKind::Light,
+                                false,
+                                yellow,
+                                &[],
+                                vec![],
+                            ),
                         ],
                     ),
-                    node("/World/Environment/SkyDome", "SkyDome", NodeKind::Mesh, false, blue, &["var"], vec![]),
+                    node(
+                        "/World/Environment/SkyDome",
+                        "SkyDome",
+                        NodeKind::Mesh,
+                        false,
+                        blue,
+                        &["var"],
+                        vec![],
+                    ),
                 ],
             ),
-            node("/World/Camera", "Camera", NodeKind::Camera, false, grey, &["linked"], vec![]),
+            node(
+                "/World/Camera",
+                "Camera",
+                NodeKind::Camera,
+                false,
+                grey,
+                &["linked"],
+                vec![],
+            ),
         ],
     )]
 }
@@ -744,10 +884,8 @@ fn draw_scene_tree(
         // same order.
         let mut swatch_dummy = false;
         let mut slots = [
-            TreeIconSlot::new(TreeIconKind::Eye, &mut node.visible)
-                .with_tooltip("visibility"),
-            TreeIconSlot::new(TreeIconKind::Lock, &mut node.locked)
-                .with_tooltip("lock transform"),
+            TreeIconSlot::new(TreeIconKind::Eye, &mut node.visible).with_tooltip("visibility"),
+            TreeIconSlot::new(TreeIconKind::Lock, &mut node.locked).with_tooltip("lock transform"),
             TreeIconSlot::new(TreeIconKind::Color(mat), &mut swatch_dummy)
                 .with_tooltip("material colour"),
         ];
@@ -755,7 +893,11 @@ fn draw_scene_tree(
             ui,
             node.path.as_str(),
             depth,
-            if is_branch { Some(&mut node.expanded) } else { None },
+            if is_branch {
+                Some(&mut node.expanded)
+            } else {
+                None
+            },
             Some(node.kind.glyph()),
             &node.name,
             is_selected,
@@ -845,7 +987,10 @@ fn node_passes_filters(node: &SceneNode, filter: usize, query: &str) -> bool {
     // Groups pass when any descendant does — keeps the path to a
     // matching leaf visible instead of hiding the parent chain.
     if matches!(node.kind, NodeKind::Group)
-        && node.children.iter().any(|c| node_passes_filters(c, filter, query))
+        && node
+            .children
+            .iter()
+            .any(|c| node_passes_filters(c, filter, query))
     {
         return true;
     }
@@ -1040,7 +1185,10 @@ fn setup_scene(
         },
         ..default()
     };
-    let chase = ChaseCamera::default();
+    let chase = ChaseCamera {
+        min_elevation: -89f32.to_radians(),
+        ..default()
+    };
     let mut cam_tr = Transform::default();
     apply_rig(&chase, &mut cam_tr);
     commands.spawn((
@@ -1159,12 +1307,8 @@ fn update_swatch_selection(
         if let Some(mut mat) = materials.get_mut(&mat_handle.0) {
             let base = cube.base_color.to_linear();
             let gain = if is_sel { 1.8 } else { 0.0 };
-            mat.emissive = LinearRgba::new(
-                base.red * gain,
-                base.green * gain,
-                base.blue * gain,
-                1.0,
-            );
+            mat.emissive =
+                LinearRgba::new(base.red * gain, base.green * gain, base.blue * gain, 1.0);
         }
     }
 }
@@ -1261,64 +1405,108 @@ fn draw_panels(
     // ribbon the button currently lives on (may differ from its
     // declaration if the user dragged it).
     let is_open = |id: &'static str| -> bool {
-        let Some(item) = find_item(RIBBON_ITEMS, id) else { return false };
+        let Some(item) = find_item(RIBBON_ITEMS, id) else {
+            return false;
+        };
         let (rid, _, _) = placement.resolve(item);
         open.is_open(rid, id)
     };
 
     if is_open(MENU_WIDGETS) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_WIDGETS, "Widgets", egui::vec2(320.0, 600.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_WIDGETS,
+            "Widgets",
+            egui::vec2(320.0, 600.0),
+            &mut keep_open,
+            accent_col,
             |pane| widgets_panel(pane, &mut state),
         );
     }
     if is_open(MENU_CONTAINERS) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_CONTAINERS, "Containers", egui::vec2(320.0, 400.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_CONTAINERS,
+            "Containers",
+            egui::vec2(320.0, 400.0),
+            &mut keep_open,
+            accent_col,
             |pane| containers_panel(pane, &mut state),
         );
     }
     if is_open(MENU_SCENE) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_SCENE, "Elements", egui::vec2(340.0, 520.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_SCENE,
+            "Elements",
+            egui::vec2(340.0, 520.0),
+            &mut keep_open,
+            accent_col,
             |pane| elements_panel(pane, &mut state),
         );
     }
     if is_open(MENU_GRAPH) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_GRAPH, "Editor", egui::vec2(560.0, 720.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_GRAPH,
+            "Editor",
+            egui::vec2(560.0, 720.0),
+            &mut keep_open,
+            accent_col,
             |pane| editor_panel(pane, &mut state),
         );
     }
     if is_open(MENU_THEME) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_THEME, "Theme", egui::vec2(300.0, 280.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_THEME,
+            "Theme",
+            egui::vec2(300.0, 280.0),
+            &mut keep_open,
+            accent_col,
             |pane| theme_panel(pane, &mut accent, &mut glass, &mut state.tint_rgba),
         );
     }
     if is_open(MENU_KEYS) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_KEYS, "Keys", egui::vec2(300.0, 220.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_KEYS,
+            "Keys",
+            egui::vec2(300.0, 220.0),
+            &mut keep_open,
+            accent_col,
             |pane| keys_panel(pane),
         );
     }
     if is_open(MENU_ABOUT) {
         floating_window_for_item(
-            ctx, RIBBONS, RIBBON_ITEMS, &placement,
-            MENU_ABOUT, "About", egui::vec2(300.0, 220.0),
-            &mut keep_open, accent_col,
+            ctx,
+            RIBBONS,
+            RIBBON_ITEMS,
+            &placement,
+            MENU_ABOUT,
+            "About",
+            egui::vec2(300.0, 220.0),
+            &mut keep_open,
+            accent_col,
             |pane| about_panel(pane),
         );
     }
@@ -1371,39 +1559,56 @@ fn draw_panels(
         }
         match picked {
             // General (pane switchers).
-            "open_widgets"    => { open.toggle(RIBBON_LEFT, MENU_WIDGETS); }
-            "open_containers" => { open.toggle(RIBBON_LEFT, MENU_CONTAINERS); }
-            "open_scene"      => { open.toggle(RIBBON_LEFT, MENU_SCENE); }
-            "open_editor"     => { open.toggle(RIBBON_LEFT, MENU_GRAPH); }
-            "open_theme"      => { open.toggle(RIBBON_RIGHT, MENU_THEME); }
-            "open_keys"       => { open.toggle(RIBBON_RIGHT, MENU_KEYS); }
-            "open_about"      => { open.toggle(RIBBON_RIGHT, MENU_ABOUT); }
-            "close_all"       => { open.close_all(); }
-            "reset_accent"    => accent.0 = bevy_frost::style::ACCENT_NEUTRAL,
-            "full_glass"      => glass.0 = 100,
-            "half_glass"      => glass.0 = 50,
+            "open_widgets" => {
+                open.toggle(RIBBON_LEFT, MENU_WIDGETS);
+            }
+            "open_containers" => {
+                open.toggle(RIBBON_LEFT, MENU_CONTAINERS);
+            }
+            "open_scene" => {
+                open.toggle(RIBBON_LEFT, MENU_SCENE);
+            }
+            "open_editor" => {
+                open.toggle(RIBBON_LEFT, MENU_GRAPH);
+            }
+            "open_theme" => {
+                open.toggle(RIBBON_RIGHT, MENU_THEME);
+            }
+            "open_keys" => {
+                open.toggle(RIBBON_RIGHT, MENU_KEYS);
+            }
+            "open_about" => {
+                open.toggle(RIBBON_RIGHT, MENU_ABOUT);
+            }
+            "close_all" => {
+                open.close_all();
+            }
+            "reset_accent" => accent.0 = bevy_frost::style::ACCENT_NEUTRAL,
+            "full_glass" => glass.0 = 100,
+            "half_glass" => glass.0 = 50,
             // Graph-context.
             "graph_add_number" => {
-                state.graph.insert_node(
-                    egui::pos2(40.0, 40.0),
-                    GraphNode::Number(0.0),
-                );
+                state
+                    .graph
+                    .insert_node(egui::pos2(40.0, 40.0), GraphNode::Number(0.0));
             }
             "graph_add_add" => {
-                state.graph.insert_node(
-                    egui::pos2(40.0, 40.0),
-                    GraphNode::Add,
-                );
+                state
+                    .graph
+                    .insert_node(egui::pos2(40.0, 40.0), GraphNode::Add);
             }
             "graph_add_output" => {
-                state.graph.insert_node(
-                    egui::pos2(40.0, 40.0),
-                    GraphNode::Output,
-                );
+                state
+                    .graph
+                    .insert_node(egui::pos2(40.0, 40.0), GraphNode::Output);
             }
             // Source-context.
-            "code_wipe" => { state.code.clear(); }
-            "code_reset" => { state.code = default_code(); }
+            "code_wipe" => {
+                state.code.clear();
+            }
+            "code_reset" => {
+                state.code = default_code();
+            }
             _ => {}
         }
     }
@@ -1431,13 +1636,47 @@ fn widgets_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
                 toggle(ui, "power", &mut state.power, accent);
                 toggle(ui, "headlights", &mut state.headlights, accent);
             }),
-            "demo_numbers" => pane.section_with("demo_numbers", "Numbers", true, Some("calculator"), |ui| {
-                drag_value(ui, "gravity (m/s²)", &mut state.gravity, 0.05, 0.0..=30.0, 2, "");
-                drag_value(ui, "speed limit (m/s)", &mut state.speed_limit, 0.1, 0.0..=100.0, 1, "");
-                drag_value(ui, "engine power (kW)", &mut state.engine_power, 1.0, 0.0..=2_000.0, 0, "");
-            }),
+            "demo_numbers" => {
+                pane.section_with("demo_numbers", "Numbers", true, Some("calculator"), |ui| {
+                    drag_value(
+                        ui,
+                        "gravity (m/s²)",
+                        &mut state.gravity,
+                        0.05,
+                        0.0..=30.0,
+                        2,
+                        "",
+                    );
+                    drag_value(
+                        ui,
+                        "speed limit (m/s)",
+                        &mut state.speed_limit,
+                        0.1,
+                        0.0..=100.0,
+                        1,
+                        "",
+                    );
+                    drag_value(
+                        ui,
+                        "engine power (kW)",
+                        &mut state.engine_power,
+                        1.0,
+                        0.0..=2_000.0,
+                        0,
+                        "",
+                    );
+                })
+            }
             "demo_bars" => pane.section_with("demo_bars", "Bars", true, Some("gauge"), |ui| {
-                pretty_slider(ui, "throttle", &mut state.throttle, 0.0..=1.0, 2, "", accent);
+                pretty_slider(
+                    ui,
+                    "throttle",
+                    &mut state.throttle,
+                    0.0..=1.0,
+                    2,
+                    "",
+                    accent,
+                );
                 pretty_slider(ui, "brake", &mut state.brake, 0.0..=1.0, 2, "", accent);
                 pretty_progressbar_text(
                     ui,
@@ -1447,18 +1686,20 @@ fn widgets_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
                     accent,
                 );
             }),
-            "demo_buttons" => pane.section_with("demo_buttons", "Buttons", false, Some("button"), |ui| {
-                if wide_button(ui, "Refuel", accent).clicked() {
-                    state.fuel_fraction = 1.0;
-                }
-                card_button(
-                    ui,
-                    "★",
-                    "Primary action",
-                    "Two-line card button with glyph + subtitle",
-                    accent,
-                );
-            }),
+            "demo_buttons" => {
+                pane.section_with("demo_buttons", "Buttons", false, Some("button"), |ui| {
+                    if wide_button(ui, "Refuel", accent).clicked() {
+                        state.fuel_fraction = 1.0;
+                    }
+                    card_button(
+                        ui,
+                        "★",
+                        "Primary action",
+                        "Two-line card button with glyph + subtitle",
+                        accent,
+                    );
+                })
+            }
             "demo_anim_buttons" => pane.section_with(
                 "demo_anim_buttons",
                 "Animated",
@@ -1473,16 +1714,36 @@ fn widgets_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
                     use frostcore::widgets::FillStyle;
                     animated_button(ui, "Slide left", accent, FillStyle::SlideLeft);
                     animated_button(ui, "Parallelogram", accent, FillStyle::Parallelogram);
-                    animated_button(ui, "Parallelogram meet", accent, FillStyle::ParallelogramMeet);
+                    animated_button(
+                        ui,
+                        "Parallelogram meet",
+                        accent,
+                        FillStyle::ParallelogramMeet,
+                    );
                     animated_button(ui, "Bowtie", accent, FillStyle::Bowtie);
                     animated_button(ui, "Bands meet", accent, FillStyle::BandsMeet);
                     animated_button(ui, "Corner squares", accent, FillStyle::CornerSquares);
-                    animated_button(ui, "Diagonal triangles", accent, FillStyle::DiagonalTriangles);
+                    animated_button(
+                        ui,
+                        "Diagonal triangles",
+                        accent,
+                        FillStyle::DiagonalTriangles,
+                    );
                     animated_button(ui, "Circle grow", accent, FillStyle::CircleGrow);
                     animated_button(ui, "Equalizer", accent, FillStyle::Equalizer);
                     animated_button(ui, "Horizontal slide", accent, FillStyle::HorizontalSlide);
-                    animated_button(ui, "Horizontal delayed", accent, FillStyle::HorizontalSlideDelayed);
-                    animated_button(ui, "Vertical delayed", accent, FillStyle::VerticalSlideDelayed);
+                    animated_button(
+                        ui,
+                        "Horizontal delayed",
+                        accent,
+                        FillStyle::HorizontalSlideDelayed,
+                    );
+                    animated_button(
+                        ui,
+                        "Vertical delayed",
+                        accent,
+                        FillStyle::VerticalSlideDelayed,
+                    );
                     animated_button(ui, "Criss cross", accent, FillStyle::CrissCross);
                 },
             ),
@@ -1500,140 +1761,144 @@ fn elements_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
             // gutter (visibility + lock) and a filter dropdown at the top.
             // This is the Blender-style layers panel: a recursive stage
             // view with direct per-entity controls in the gutter.
-            "demo_scene_tree" => pane.section_with("demo_scene_tree", "Scene", true, Some("folder"), |ui| {
-        // Filter field + kind dropdown, side-by-side at the top.
-        // `search_field` is the new frost primitive — magnifier
-        // glyph on the left, `✕` clear on the right, returns
-        // `Response::changed()` on each keystroke. Case-
-        // insensitive substring match happens inside
-        // `draw_scene_tree` via `node_passes_filters`.
-        search_field(ui, &mut state.scene_query, "filter by name / path…", accent);
-        dropdown(ui, "kind", &mut state.scene_filter, SCENE_FILTERS, accent);
+            "demo_scene_tree" => {
+                pane.section_with("demo_scene_tree", "Scene", true, Some("folder"), |ui| {
+                    // Filter field + kind dropdown, side-by-side at the top.
+                    // `search_field` is the new frost primitive — magnifier
+                    // glyph on the left, `✕` clear on the right, returns
+                    // `Response::changed()` on each keystroke. Case-
+                    // insensitive substring match happens inside
+                    // `draw_scene_tree` via `node_passes_filters`.
+                    search_field(ui, &mut state.scene_query, "filter by name / path…", accent);
+                    dropdown(ui, "kind", &mut state.scene_filter, SCENE_FILTERS, accent);
 
-        let scroll_w = ui.available_width();
-        let query_lc = state.scene_query.to_lowercase();
-        let scroll_out = ui.allocate_ui_with_layout(
-            egui::vec2(scroll_w, state.scene_scroll_h),
-            egui::Layout::top_down(egui::Align::Min),
-            |ui| {
-                egui::ScrollArea::vertical()
-                    .id_salt("demo_scene_scroll")
-                    .auto_shrink([false, false])
-                    .show(ui, |ui| {
-                        draw_scene_tree(
-                            ui,
-                            &mut state.scene_tree,
-                            0,
-                            &mut state.scene_tree_selected,
-                            state.scene_filter,
-                            &query_lc,
-                            accent,
-                            &mut state.copied_path,
-                        );
-                    })
-            },
-        );
-        let content_h = scroll_out.inner.content_size.y;
-        let min_h = TREE_ROW_H * 3.0;
-        let max_h = content_h.max(min_h);
-        row_separator_resize(
-            ui,
-            "scene_scroll_grip",
-            &mut state.scene_scroll_h,
-            min_h,
-            max_h,
-            accent,
-        );
-        readout_row(
-            ui,
-            "selected",
-            state.scene_tree_selected.as_deref().unwrap_or("—"),
-        );
-        // Flags for the selected prim, shown as a `badge_row` —
-        // the label sits in the left cell, each chip runs across
-        // the right gutter. Proves `chip` + `badge_row` wiring.
-        let sel_flags = state
-            .scene_tree_selected
-            .as_deref()
-            .and_then(|p| find_node(&state.scene_tree, p))
-            .map(|n| n.flags)
-            .unwrap_or(&[]);
-        if !sel_flags.is_empty() {
-            badge_row(ui, "flags", sel_flags, accent);
-        }
-            }),
+                    let scroll_w = ui.available_width();
+                    let query_lc = state.scene_query.to_lowercase();
+                    let scroll_out = ui.allocate_ui_with_layout(
+                        egui::vec2(scroll_w, state.scene_scroll_h),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            egui::ScrollArea::vertical()
+                                .id_salt("demo_scene_scroll")
+                                .auto_shrink([false, false])
+                                .show(ui, |ui| {
+                                    draw_scene_tree(
+                                        ui,
+                                        &mut state.scene_tree,
+                                        0,
+                                        &mut state.scene_tree_selected,
+                                        state.scene_filter,
+                                        &query_lc,
+                                        accent,
+                                        &mut state.copied_path,
+                                    );
+                                })
+                        },
+                    );
+                    let content_h = scroll_out.inner.content_size.y;
+                    let min_h = TREE_ROW_H * 3.0;
+                    let max_h = content_h.max(min_h);
+                    row_separator_resize(
+                        ui,
+                        "scene_scroll_grip",
+                        &mut state.scene_scroll_h,
+                        min_h,
+                        max_h,
+                        accent,
+                    );
+                    readout_row(
+                        ui,
+                        "selected",
+                        state.scene_tree_selected.as_deref().unwrap_or("—"),
+                    );
+                    // Flags for the selected prim, shown as a `badge_row` —
+                    // the label sits in the left cell, each chip runs across
+                    // the right gutter. Proves `chip` + `badge_row` wiring.
+                    let sel_flags = state
+                        .scene_tree_selected
+                        .as_deref()
+                        .and_then(|p| find_node(&state.scene_tree, p))
+                        .map(|n| n.flags)
+                        .unwrap_or(&[]);
+                    if !sel_flags.is_empty() {
+                        badge_row(ui, "flags", sel_flags, accent);
+                    }
+                })
+            }
             // Flat hybrid-select list — kept so the two row styles can be
             // compared side-by-side. Body click = transient select, body
             // double-click = arbitrary action (here we bump a counter),
             // right-edge radio = durable "pin". The two click targets do
             // NOT leak into each other.
-            "demo_elements" => pane.section_with("demo_elements", "Flat list", true, Some("list"), |ui| {
-        let scroll_w = ui.available_width();
-        let scroll_out = ui.allocate_ui_with_layout(
-            egui::vec2(scroll_w, state.flat_scroll_h),
-            egui::Layout::top_down(egui::Align::Min),
-            |ui| {
-                egui::ScrollArea::vertical()
-                    .id_salt("demo_flat_scroll")
-                    .auto_shrink([false, false])
-                    .show(ui, |ui| {
-                        for (idx, name) in state.scene_entities.iter().enumerate() {
-                            let selected = state.scene_selected == Some(idx);
-                            let pinned = state.scene_following == Some(idx);
-                            let trailing = format!("#{idx}");
-                            let resp = hybrid_select_row(
-                                ui,
-                                idx,
-                                name,
-                                Some(&trailing),
-                                selected,
-                                pinned,
-                                accent,
-                            );
-                            if resp.body.clicked() {
-                                state.scene_selected = Some(idx);
-                            }
-                            if resp.body.double_clicked() {
-                                state.scene_double_click_count =
-                                    state.scene_double_click_count.wrapping_add(1);
-                            }
-                            if resp.radio.clicked() {
-                                state.scene_following =
-                                    if pinned { None } else { Some(idx) };
-                            }
-                        }
-                    })
-            },
-        );
-        let content_h = scroll_out.inner.content_size.y;
-        let min_h = HYBRID_SELECT_ROW_H * 3.0;
-        let max_h = content_h.max(min_h);
-        row_separator_resize(
-            ui,
-            "flat_scroll_grip",
-            &mut state.flat_scroll_h,
-            min_h,
-            max_h,
-            accent,
-        );
-        let selected = state
-            .scene_selected
-            .and_then(|i| state.scene_entities.get(i))
-            .cloned()
-            .unwrap_or_else(|| "—".into());
-        let pinned = state
-            .scene_following
-            .and_then(|i| state.scene_entities.get(i))
-            .cloned()
-            .unwrap_or_else(|| "—".into());
-        readout_row(ui, "selected (transient)", &selected);
-        readout_row(ui, "pinned (durable)", &pinned);
-        readout_row(
-            ui,
-            "double-clicks",
-            &state.scene_double_click_count.to_string(),
-        );
-            }),
+            "demo_elements" => {
+                pane.section_with("demo_elements", "Flat list", true, Some("list"), |ui| {
+                    let scroll_w = ui.available_width();
+                    let scroll_out = ui.allocate_ui_with_layout(
+                        egui::vec2(scroll_w, state.flat_scroll_h),
+                        egui::Layout::top_down(egui::Align::Min),
+                        |ui| {
+                            egui::ScrollArea::vertical()
+                                .id_salt("demo_flat_scroll")
+                                .auto_shrink([false, false])
+                                .show(ui, |ui| {
+                                    for (idx, name) in state.scene_entities.iter().enumerate() {
+                                        let selected = state.scene_selected == Some(idx);
+                                        let pinned = state.scene_following == Some(idx);
+                                        let trailing = format!("#{idx}");
+                                        let resp = hybrid_select_row(
+                                            ui,
+                                            idx,
+                                            name,
+                                            Some(&trailing),
+                                            selected,
+                                            pinned,
+                                            accent,
+                                        );
+                                        if resp.body.clicked() {
+                                            state.scene_selected = Some(idx);
+                                        }
+                                        if resp.body.double_clicked() {
+                                            state.scene_double_click_count =
+                                                state.scene_double_click_count.wrapping_add(1);
+                                        }
+                                        if resp.radio.clicked() {
+                                            state.scene_following =
+                                                if pinned { None } else { Some(idx) };
+                                        }
+                                    }
+                                })
+                        },
+                    );
+                    let content_h = scroll_out.inner.content_size.y;
+                    let min_h = HYBRID_SELECT_ROW_H * 3.0;
+                    let max_h = content_h.max(min_h);
+                    row_separator_resize(
+                        ui,
+                        "flat_scroll_grip",
+                        &mut state.flat_scroll_h,
+                        min_h,
+                        max_h,
+                        accent,
+                    );
+                    let selected = state
+                        .scene_selected
+                        .and_then(|i| state.scene_entities.get(i))
+                        .cloned()
+                        .unwrap_or_else(|| "—".into());
+                    let pinned = state
+                        .scene_following
+                        .and_then(|i| state.scene_entities.get(i))
+                        .cloned()
+                        .unwrap_or_else(|| "—".into());
+                    readout_row(ui, "selected (transient)", &selected);
+                    readout_row(ui, "pinned (durable)", &pinned);
+                    readout_row(
+                        ui,
+                        "double-clicks",
+                        &state.scene_double_click_count.to_string(),
+                    );
+                })
+            }
             _ => {}
         }
     }
@@ -1644,46 +1909,89 @@ fn containers_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
     let order = pane.section_order(["demo_transform"]);
     for id in &order {
         match id.as_str() {
-            "demo_transform" => pane.section_with("demo_transform", "Transform", true, Some("resize"), |ui| {
-        subsection(
-            ui,
-            "demo_tr_pos",
-            "Position",
-            Some("drag, double-click to type"),
-            accent,
-            true,
-            |ui| {
-                axis_drag(ui, "X", egui::Color32::from_rgb(0xE0, 0x43, 0x3B),
-                    &mut state.position[0], 0.05, " m", 3);
-                axis_drag(ui, "Y", egui::Color32::from_rgb(0x7F, 0xB4, 0x35),
-                    &mut state.position[1], 0.05, " m", 3);
-                axis_drag(ui, "Z", egui::Color32::from_rgb(0x2E, 0x83, 0xE6),
-                    &mut state.position[2], 0.05, " m", 3);
-            },
-        );
+            "demo_transform" => {
+                pane.section_with("demo_transform", "Transform", true, Some("resize"), |ui| {
+                    subsection(
+                        ui,
+                        "demo_tr_pos",
+                        "Position",
+                        Some("drag, double-click to type"),
+                        accent,
+                        true,
+                        |ui| {
+                            axis_drag(
+                                ui,
+                                "X",
+                                egui::Color32::from_rgb(0xE0, 0x43, 0x3B),
+                                &mut state.position[0],
+                                0.05,
+                                " m",
+                                3,
+                            );
+                            axis_drag(
+                                ui,
+                                "Y",
+                                egui::Color32::from_rgb(0x7F, 0xB4, 0x35),
+                                &mut state.position[1],
+                                0.05,
+                                " m",
+                                3,
+                            );
+                            axis_drag(
+                                ui,
+                                "Z",
+                                egui::Color32::from_rgb(0x2E, 0x83, 0xE6),
+                                &mut state.position[2],
+                                0.05,
+                                " m",
+                                3,
+                            );
+                        },
+                    );
 
-        subsection(
-            ui,
-            "demo_tr_rot",
-            "Rotation",
-            Some("Euler XYZ, degrees"),
-            accent,
-            true,
-            |ui| {
-                axis_drag(ui, "X", egui::Color32::from_rgb(0xE0, 0x43, 0x3B),
-                    &mut state.rotation_deg[0], 1.0, "°", 2);
-                axis_drag(ui, "Y", egui::Color32::from_rgb(0x7F, 0xB4, 0x35),
-                    &mut state.rotation_deg[1], 1.0, "°", 2);
-                axis_drag(ui, "Z", egui::Color32::from_rgb(0x2E, 0x83, 0xE6),
-                    &mut state.rotation_deg[2], 1.0, "°", 2);
-            },
-        );
-            }),
+                    subsection(
+                        ui,
+                        "demo_tr_rot",
+                        "Rotation",
+                        Some("Euler XYZ, degrees"),
+                        accent,
+                        true,
+                        |ui| {
+                            axis_drag(
+                                ui,
+                                "X",
+                                egui::Color32::from_rgb(0xE0, 0x43, 0x3B),
+                                &mut state.rotation_deg[0],
+                                1.0,
+                                "°",
+                                2,
+                            );
+                            axis_drag(
+                                ui,
+                                "Y",
+                                egui::Color32::from_rgb(0x7F, 0xB4, 0x35),
+                                &mut state.rotation_deg[1],
+                                1.0,
+                                "°",
+                                2,
+                            );
+                            axis_drag(
+                                ui,
+                                "Z",
+                                egui::Color32::from_rgb(0x2E, 0x83, 0xE6),
+                                &mut state.rotation_deg[2],
+                                1.0,
+                                "°",
+                                2,
+                            );
+                        },
+                    );
+                })
+            }
             _ => {}
         }
     }
 }
-
 
 /// Seed text for the code-editor demo — a small Rust snippet that
 /// exercises every TokenType the highlighter knows (keyword,
@@ -1729,12 +2037,8 @@ fn editor_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
     let order = pane.section_order(["demo_graph", "demo_code"]);
     for id in &order {
         match id.as_str() {
-            "demo_graph" => pane.section_with(
-                "demo_graph",
-                "Node graph",
-                true,
-                Some("flowchart"),
-                |ui| {
+            "demo_graph" => {
+                pane.section_with("demo_graph", "Node graph", true, Some("flowchart"), |ui| {
                     sub_caption(ui, "right-click to add nodes · click ▢ to maximise");
                     let s: &mut DemoState = state;
                     let w = ui.available_width();
@@ -1746,26 +2050,20 @@ fn editor_panel(pane: &mut PaneBuilder, state: &mut DemoState) {
                         accent,
                         egui::vec2(w, 260.0),
                     );
-                },
-            ),
-            "demo_code" => pane.section_with(
-                "demo_code",
-                "Source",
-                true,
-                Some("code"),
-                |ui| {
-                    sub_caption(ui, "rust syntax · click ▢ to maximise");
-                    let w = ui.available_width();
-                    frost_code_editor(
-                        ui,
-                        "demo_editor_code",
-                        &mut state.code,
-                        Syntax::rust(),
-                        accent,
-                        egui::vec2(w, 260.0),
-                    );
-                },
-            ),
+                })
+            }
+            "demo_code" => pane.section_with("demo_code", "Source", true, Some("code"), |ui| {
+                sub_caption(ui, "rust syntax · click ▢ to maximise");
+                let w = ui.available_width();
+                frost_code_editor(
+                    ui,
+                    "demo_editor_code",
+                    &mut state.code,
+                    Syntax::rust(),
+                    accent,
+                    egui::vec2(w, 260.0),
+                );
+            }),
             _ => {}
         }
     }
@@ -1778,7 +2076,11 @@ fn theme_panel(
     tint_rgba: &mut [f32; 4],
 ) {
     let accent = pane.accent();
-    let order = pane.section_order(["demo_theme_profile", "demo_theme_colour", "demo_theme_glass"]);
+    let order = pane.section_order([
+        "demo_theme_profile",
+        "demo_theme_colour",
+        "demo_theme_glass",
+    ]);
     for id in &order {
         match id.as_str() {
             "demo_theme_profile" => pane.section_with("demo_theme_profile", "Profile", true, Some("person"), |ui| {
@@ -1896,17 +2198,21 @@ fn keys_panel(pane: &mut PaneBuilder) {
     let order = pane.section_order(["demo_keys_mouse", "demo_keys_layout"]);
     for id in &order {
         match id.as_str() {
-            "demo_keys_mouse" => pane.section_with("demo_keys_mouse", "Mouse", true, Some("cursor"), |ui| {
-                keybinding_row(ui, "MMB drag", "pan the camera focus");
-                keybinding_row(ui, "LMB+RMB drag", "orbit the camera");
-                keybinding_row(ui, "Scroll", "log-smooth zoom");
-                keybinding_row(ui, "MMB × 2", "snap focus to cursor's ground point");
-                keybinding_row(ui, "LMB on cube", "re-tint the whole UI accent");
-            }),
-            "demo_keys_layout" => pane.section_with("demo_keys_layout", "Layout", false, Some("grid"), |ui| {
-                keybinding_row(ui, "Drag panel edge", "resize its cluster's width");
-                keybinding_row(ui, "Toggle ribbon btn", "open / close the panel");
-            }),
+            "demo_keys_mouse" => {
+                pane.section_with("demo_keys_mouse", "Mouse", true, Some("cursor"), |ui| {
+                    keybinding_row(ui, "MMB drag", "pan the camera focus");
+                    keybinding_row(ui, "LMB+RMB drag", "orbit the camera");
+                    keybinding_row(ui, "Scroll", "log-smooth zoom");
+                    keybinding_row(ui, "MMB × 2", "snap focus to cursor's ground point");
+                    keybinding_row(ui, "LMB on cube", "re-tint the whole UI accent");
+                })
+            }
+            "demo_keys_layout" => {
+                pane.section_with("demo_keys_layout", "Layout", false, Some("grid"), |ui| {
+                    keybinding_row(ui, "Drag panel edge", "resize its cluster's width");
+                    keybinding_row(ui, "Toggle ribbon btn", "open / close the panel");
+                })
+            }
             _ => {}
         }
     }
@@ -1916,15 +2222,14 @@ fn about_panel(pane: &mut PaneBuilder) {
     let order = pane.section_order(["demo_about_intro"]);
     for id in &order {
         match id.as_str() {
-            "demo_about_intro" => pane.section_with("demo_about_intro", "bevy_frost", true, Some("info"), |ui| {
-                sub_caption(
-                    ui,
-                    "Reusable glass-themed editor UI kit for Bevy + egui.",
-                );
-                readout_row(ui, "version", env!("CARGO_PKG_VERSION"));
-                readout_row(ui, "bevy", "0.18");
-                readout_row(ui, "bevy_egui", "0.39");
-            }),
+            "demo_about_intro" => {
+                pane.section_with("demo_about_intro", "bevy_frost", true, Some("info"), |ui| {
+                    sub_caption(ui, "Reusable glass-themed editor UI kit for Bevy + egui.");
+                    readout_row(ui, "version", env!("CARGO_PKG_VERSION"));
+                    readout_row(ui, "bevy", "0.18");
+                    readout_row(ui, "bevy_egui", "0.39");
+                })
+            }
             _ => {}
         }
     }

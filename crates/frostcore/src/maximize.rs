@@ -37,9 +37,7 @@ use std::hash::Hash;
 
 use egui;
 
-use crate::style::{
-    glass_alpha_window, glass_fill, BORDER_SUBTLE,
-};
+use crate::style::{BORDER_SUBTLE, glass_alpha_window, glass_fill};
 
 /// The egui data key that [`maximizable`] uses to store the
 /// maximise-flag for a given `id_salt`. Exposed so callers can do
@@ -53,10 +51,7 @@ pub fn maximize_state_key(id_salt: impl std::hash::Hash + std::fmt::Debug) -> eg
 /// host's key handler to route Ctrl+K to a widget-specific
 /// command palette when the widget is maximised, or to the
 /// general palette otherwise.
-pub fn is_maximized(
-    ctx: &egui::Context,
-    id_salt: impl std::hash::Hash + std::fmt::Debug,
-) -> bool {
+pub fn is_maximized(ctx: &egui::Context, id_salt: impl std::hash::Hash + std::fmt::Debug) -> bool {
     ctx.data(|d| d.get_temp::<bool>(maximize_state_key(id_salt)))
         .unwrap_or(false)
 }
@@ -108,8 +103,7 @@ pub fn maximizable(
     // overlay.
     let global_key = egui::Id::new("frost_maximize_global");
     let pass_nr = ui.ctx().cumulative_pass_nr();
-    let stored_global: Option<(u64, egui::Id)> =
-        ui.ctx().data(|d| d.get_temp(global_key));
+    let stored_global: Option<(u64, egui::Id)> = ui.ctx().data(|d| d.get_temp(global_key));
     let some_other_maximized = match stored_global {
         Some((f, id)) => (f == pass_nr || f + 1 == pass_nr) && id != max_id,
         None => false,
@@ -155,7 +149,11 @@ pub fn maximizable(
                 ui.set_min_size(screen.size());
                 ui.set_max_size(screen.size());
                 let frame = egui::Frame::new()
-                    .fill(glass_fill(crate::style::theme().bg_panel, accent, glass_alpha_window()))
+                    .fill(glass_fill(
+                        crate::style::theme().bg_panel,
+                        accent,
+                        glass_alpha_window(),
+                    ))
                     .corner_radius(egui::CornerRadius::ZERO)
                     .inner_margin(egui::Margin::ZERO);
                 frame.show(ui, |ui| {
@@ -164,10 +162,7 @@ pub fn maximizable(
                 // Restore chip — top-RIGHT of the screen (was
                 // top-left before). User asked for it always on
                 // the right when maximised.
-                let chip_pos = egui::pos2(
-                    screen.max.x - CHIP - CHIP_PAD,
-                    screen.min.y + CHIP_PAD,
-                );
+                let chip_pos = egui::pos2(screen.max.x - CHIP - CHIP_PAD, screen.min.y + CHIP_PAD);
                 if max_button_overlay(&ctx, chip_pos, true, accent, id_salt).clicked() {
                     toggle = true;
                 }
@@ -222,10 +217,7 @@ pub fn header_action_maximize(
         .unwrap_or(false);
 
     let size = crate::widgets::foldable::HEADER_ACTION_SIZE;
-    let (rect, resp) = ui.allocate_exact_size(
-        egui::vec2(size, size),
-        egui::Sense::click(),
-    );
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(size, size), egui::Sense::click());
     let resp = resp
         .on_hover_cursor(egui::CursorIcon::PointingHand)
         .on_hover_text(if maximized { "Restore" } else { "Maximize" });
@@ -269,8 +261,7 @@ fn max_button_overlay(
         .order(egui::Order::Tooltip)
         .fixed_pos(pos)
         .show(ctx, |ui| {
-            let (rect, resp) =
-                ui.allocate_exact_size(egui::vec2(BTN, BTN), egui::Sense::click());
+            let (rect, resp) = ui.allocate_exact_size(egui::vec2(BTN, BTN), egui::Sense::click());
             let resp = resp
                 .on_hover_cursor(egui::CursorIcon::PointingHand)
                 .on_hover_text(if maximized { "Restore" } else { "Maximize" });
@@ -315,11 +306,19 @@ fn paint_ribbon_style_chip(
         );
         glass_fill(tinted, accent, glass_alpha_window())
     } else if hovered {
-        glass_fill(crate::style::theme().bg_raised, accent, glass_alpha_window())
+        glass_fill(
+            crate::style::theme().bg_raised,
+            accent,
+            glass_alpha_window(),
+        )
     } else {
         glass_fill(crate::style::theme().bg_panel, accent, glass_alpha_window())
     };
-    let stroke = if active { accent } else { crate::style::widget_border(accent) };
+    let stroke = if active {
+        accent
+    } else {
+        crate::style::widget_border(accent)
+    };
     painter.rect(
         rect,
         egui::CornerRadius::same(crate::style::theme().radius_md),
@@ -357,10 +356,7 @@ fn paint_fullscreen_arrows(
     let t = 0.65;
     let ne_tip = lerp(center, ne_corner, t);
     let sw_tip = lerp(center, sw_corner, t);
-    painter.line_segment(
-        [sw_tip, ne_tip],
-        egui::Stroke::new(stroke_w, color),
-    );
+    painter.line_segment([sw_tip, ne_tip], egui::Stroke::new(stroke_w, color));
     let (from_ne, from_sw) = if inward {
         (ne_corner, sw_corner)
     } else {

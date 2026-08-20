@@ -22,7 +22,7 @@
 //!   (status, severity). Border still uses `widget_border(accent)`
 //!   so the family remains coherent.
 
-use crate::style::{font, glass_alpha_group, glass_fill, widget_border, BG_3_HOVER, TEXT_PRIMARY};
+use crate::style::{BG_3_HOVER, TEXT_PRIMARY, font, glass_alpha_group, glass_fill, widget_border};
 
 /// Total chip height, in px. Matches the tree-row rhythm so chips
 /// sit visually aligned with tree-row labels.

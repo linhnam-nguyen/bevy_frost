@@ -14,11 +14,10 @@
 
 use egui;
 
-use crate::style::{glass_alpha_card, surface_lift_target, widget_border};
 use super::shared::{
-    flush_pending_separator, lerp_color, paint_click_pulse, press_depress_amount,
-    widget_separator,
+    flush_pending_separator, lerp_color, paint_click_pulse, press_depress_amount, widget_separator,
 };
+use crate::style::{glass_alpha_card, surface_lift_target, widget_border};
 
 /// Picks which of the twelve hover-fill animations to run.
 #[derive(Copy, Clone, Debug, PartialEq, Eq)]
@@ -178,13 +177,7 @@ pub fn animated_button(
     resp
 }
 
-fn paint_fill(
-    p: &egui::Painter,
-    rect: egui::Rect,
-    t: f32,
-    color: egui::Color32,
-    style: FillStyle,
-) {
+fn paint_fill(p: &egui::Painter, rect: egui::Rect, t: f32, color: egui::Color32, style: FillStyle) {
     use FillStyle::*;
     match style {
         SlideLeft => fill_slide_left(p, rect, t, color),
@@ -223,10 +216,10 @@ fn fill_parallelogram(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Colo
     let total_w = rect.width() + SLANT;
     let dx = -total_w * (1.0 - t);
     let poly = vec![
-        egui::pos2(rect.min.x + dx,                rect.min.y),
-        egui::pos2(rect.min.x + dx + total_w,      rect.min.y),
+        egui::pos2(rect.min.x + dx, rect.min.y),
+        egui::pos2(rect.min.x + dx + total_w, rect.min.y),
         egui::pos2(rect.min.x + dx + total_w - SLANT, rect.max.y),
-        egui::pos2(rect.min.x + dx - SLANT,        rect.max.y),
+        egui::pos2(rect.min.x + dx - SLANT, rect.max.y),
     ];
     p.add(egui::Shape::convex_polygon(poly, c, egui::Stroke::NONE));
 }
@@ -238,15 +231,15 @@ fn fill_parallelogram_meet(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui:
     let dx_left = -half_w * (1.0 - t);
     let dx_right = half_w * (1.0 - t);
     let l = vec![
-        egui::pos2(rect.min.x + dx_left,                  rect.min.y),
-        egui::pos2(rect.min.x + dx_left + half_w,         rect.min.y),
+        egui::pos2(rect.min.x + dx_left, rect.min.y),
+        egui::pos2(rect.min.x + dx_left + half_w, rect.min.y),
         egui::pos2(rect.min.x + dx_left + half_w - SLANT, rect.max.y),
-        egui::pos2(rect.min.x + dx_left - SLANT,          rect.max.y),
+        egui::pos2(rect.min.x + dx_left - SLANT, rect.max.y),
     ];
     let r = vec![
-        egui::pos2(rect.max.x + dx_right - half_w,        rect.min.y),
-        egui::pos2(rect.max.x + dx_right,                 rect.min.y),
-        egui::pos2(rect.max.x + dx_right + SLANT,         rect.max.y),
+        egui::pos2(rect.max.x + dx_right - half_w, rect.min.y),
+        egui::pos2(rect.max.x + dx_right, rect.min.y),
+        egui::pos2(rect.max.x + dx_right + SLANT, rect.max.y),
         egui::pos2(rect.max.x + dx_right - half_w + SLANT, rect.max.y),
     ];
     p.add(egui::Shape::convex_polygon(l, c, egui::Stroke::NONE));
@@ -260,16 +253,16 @@ fn fill_bowtie(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Color32) {
     let dx_l = -total_w * (1.0 - t);
     let dx_r = total_w * (1.0 - t);
     let l = vec![
-        egui::pos2(rect.min.x + dx_l,                   rect.min.y),
-        egui::pos2(rect.min.x + dx_l + total_w,         rect.min.y),
+        egui::pos2(rect.min.x + dx_l, rect.min.y),
+        egui::pos2(rect.min.x + dx_l + total_w, rect.min.y),
         egui::pos2(rect.min.x + dx_l + total_w - SLANT, rect.max.y),
-        egui::pos2(rect.min.x + dx_l,                   rect.max.y),
+        egui::pos2(rect.min.x + dx_l, rect.max.y),
     ];
     let r = vec![
         egui::pos2(rect.max.x + dx_r - total_w + SLANT, rect.min.y),
-        egui::pos2(rect.max.x + dx_r,                   rect.min.y),
-        egui::pos2(rect.max.x + dx_r,                   rect.max.y),
-        egui::pos2(rect.max.x + dx_r - total_w,         rect.max.y),
+        egui::pos2(rect.max.x + dx_r, rect.min.y),
+        egui::pos2(rect.max.x + dx_r, rect.max.y),
+        egui::pos2(rect.max.x + dx_r - total_w, rect.max.y),
     ];
     p.add(egui::Shape::convex_polygon(l, c, egui::Stroke::NONE));
     p.add(egui::Shape::convex_polygon(r, c, egui::Stroke::NONE));
@@ -290,17 +283,17 @@ fn fill_bands_meet(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Color32
     let dx_r = slide * (1.0 - t);
     let mid_y = rect.min.y + half_h;
     let l = vec![
-        egui::pos2(rect.min.x + dx_l,                   rect.min.y),
-        egui::pos2(rect.min.x + dx_l + band_w,          rect.min.y),
+        egui::pos2(rect.min.x + dx_l, rect.min.y),
+        egui::pos2(rect.min.x + dx_l + band_w, rect.min.y),
         egui::pos2(rect.min.x + dx_l + band_w + half_h, mid_y),
-        egui::pos2(rect.min.x + dx_l + band_w,          rect.max.y),
-        egui::pos2(rect.min.x + dx_l,                   rect.max.y),
+        egui::pos2(rect.min.x + dx_l + band_w, rect.max.y),
+        egui::pos2(rect.min.x + dx_l, rect.max.y),
     ];
     let r = vec![
-        egui::pos2(rect.max.x + dx_r - band_w,          rect.min.y),
-        egui::pos2(rect.max.x + dx_r,                   rect.min.y),
-        egui::pos2(rect.max.x + dx_r,                   rect.max.y),
-        egui::pos2(rect.max.x + dx_r - band_w,          rect.max.y),
+        egui::pos2(rect.max.x + dx_r - band_w, rect.min.y),
+        egui::pos2(rect.max.x + dx_r, rect.min.y),
+        egui::pos2(rect.max.x + dx_r, rect.max.y),
+        egui::pos2(rect.max.x + dx_r - band_w, rect.max.y),
         egui::pos2(rect.max.x + dx_r - band_w - half_h, mid_y),
     ];
     p.add(egui::Shape::convex_polygon(l, c, egui::Stroke::NONE));
@@ -319,10 +312,14 @@ fn fill_corner_squares(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Col
     let q = |x_min: f32, y_min: f32| {
         egui::Rect::from_min_size(egui::pos2(x_min, y_min), egui::vec2(qw, qh))
     };
-    p.rect_filled(q(rect.min.x - dx, rect.min.y - dy), egui::CornerRadius::ZERO, c);
-    p.rect_filled(q(cx + dx,         rect.min.y - dy), egui::CornerRadius::ZERO, c);
-    p.rect_filled(q(rect.min.x - dx, cy + dy),         egui::CornerRadius::ZERO, c);
-    p.rect_filled(q(cx + dx,         cy + dy),         egui::CornerRadius::ZERO, c);
+    p.rect_filled(
+        q(rect.min.x - dx, rect.min.y - dy),
+        egui::CornerRadius::ZERO,
+        c,
+    );
+    p.rect_filled(q(cx + dx, rect.min.y - dy), egui::CornerRadius::ZERO, c);
+    p.rect_filled(q(rect.min.x - dx, cy + dy), egui::CornerRadius::ZERO, c);
+    p.rect_filled(q(cx + dx, cy + dy), egui::CornerRadius::ZERO, c);
 }
 
 // ─── Variant 5 — DiagonalTriangles ──────────────────────────────────
@@ -331,14 +328,14 @@ fn fill_diagonal_triangles(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui:
     let bw = rect.width() * 1.05 * t;
     let bh = rect.height() * t;
     let bl = vec![
-        egui::pos2(rect.min.x,        rect.max.y),
-        egui::pos2(rect.min.x + bw,   rect.max.y),
-        egui::pos2(rect.min.x,        rect.max.y - bh),
+        egui::pos2(rect.min.x, rect.max.y),
+        egui::pos2(rect.min.x + bw, rect.max.y),
+        egui::pos2(rect.min.x, rect.max.y - bh),
     ];
     let tr = vec![
-        egui::pos2(rect.max.x,        rect.min.y),
-        egui::pos2(rect.max.x - bw,   rect.min.y),
-        egui::pos2(rect.max.x,        rect.min.y + bh),
+        egui::pos2(rect.max.x, rect.min.y),
+        egui::pos2(rect.max.x - bw, rect.min.y),
+        egui::pos2(rect.max.x, rect.min.y + bh),
     ];
     p.add(egui::Shape::convex_polygon(bl, c, egui::Stroke::NONE));
     p.add(egui::Shape::convex_polygon(tr, c, egui::Stroke::NONE));
@@ -359,10 +356,8 @@ fn fill_equalizer(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Color32)
     let bar_h = rect.height() * t;
     for i in 0..4 {
         let x = rect.min.x + (i as f32) * bar_w;
-        let bar = egui::Rect::from_min_size(
-            egui::pos2(x, rect.max.y - bar_h),
-            egui::vec2(bar_w, bar_h),
-        );
+        let bar =
+            egui::Rect::from_min_size(egui::pos2(x, rect.max.y - bar_h), egui::vec2(bar_w, bar_h));
         p.rect_filled(bar, egui::CornerRadius::ZERO, c);
     }
 }
@@ -373,35 +368,21 @@ fn fill_horizontal_slide(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::C
     let h = rect.height();
     let dy = h * (1.0 - t);
     let top = rect.translate(egui::vec2(0.0, -dy));
-    let top_clipped = egui::Rect::from_min_max(
-        top.min,
-        egui::pos2(top.max.x, top.max.y - h * 0.5),
-    );
+    let top_clipped = egui::Rect::from_min_max(top.min, egui::pos2(top.max.x, top.max.y - h * 0.5));
     p.rect_filled(top_clipped, egui::CornerRadius::ZERO, c);
     let bot = rect.translate(egui::vec2(0.0, dy));
-    let bot_clipped = egui::Rect::from_min_max(
-        egui::pos2(bot.min.x, bot.min.y + h * 0.5),
-        bot.max,
-    );
+    let bot_clipped = egui::Rect::from_min_max(egui::pos2(bot.min.x, bot.min.y + h * 0.5), bot.max);
     p.rect_filled(bot_clipped, egui::CornerRadius::ZERO, c);
 }
 
 // ─── Variant 9 — HorizontalSlideDelayed ─────────────────────────────
 
-fn fill_horizontal_slide_delayed(
-    p: &egui::Painter,
-    rect: egui::Rect,
-    t: f32,
-    c: egui::Color32,
-) {
+fn fill_horizontal_slide_delayed(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Color32) {
     let half_h = rect.height() * 0.5;
     let phase_a = (t * 2.0).clamp(0.0, 1.0);
     let phase_b = ((t - 0.5) * 2.0).clamp(0.0, 1.0);
     let a_h = half_h * phase_a;
-    let top_a = egui::Rect::from_min_size(
-        rect.min,
-        egui::vec2(rect.width(), a_h),
-    );
+    let top_a = egui::Rect::from_min_size(rect.min, egui::vec2(rect.width(), a_h));
     let bot_a = egui::Rect::from_min_size(
         egui::pos2(rect.min.x, rect.max.y - a_h),
         egui::vec2(rect.width(), a_h),
@@ -425,12 +406,7 @@ fn fill_horizontal_slide_delayed(
 
 // ─── Variant 10 — VerticalSlideDelayed ──────────────────────────────
 
-fn fill_vertical_slide_delayed(
-    p: &egui::Painter,
-    rect: egui::Rect,
-    t: f32,
-    c: egui::Color32,
-) {
+fn fill_vertical_slide_delayed(p: &egui::Painter, rect: egui::Rect, t: f32, c: egui::Color32) {
     let half_w = rect.width() * 0.5;
     let phase_a = (t * 2.0).clamp(0.0, 1.0);
     let phase_b = ((t - 0.5) * 2.0).clamp(0.0, 1.0);
